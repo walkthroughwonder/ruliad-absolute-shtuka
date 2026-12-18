@@ -1,0 +1,10 @@
+name = "ruliadAbsoluteShtuka"
+version = "0.1.0"
+defaultTargets = ["RuliadShtuka", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "RuliadShtuka"
+
+[[lean_exe]]
+name = "VerifyAxioms"
+root = "VerifyAxioms"

@@ -1,0 +1,372 @@
+{
+  "theorem_1_O1_frobenius": {
+    "primes_tested": 10,
+    "pairs_tested": 2000,
+    "status": "PASS"
+  },
+  "theorem_2_O2_dwork_witt": {
+    "max_scale_N": 60,
+    "sequences_verified": 4,
+    "witt_ring_transport_verified": true,
+    "wild_rejected": true,
+    "status": "PASS"
+  },
+  "obstruction_IV_and_gate_O5_abc_triples": {
+    "triples": [
+      {
+        "name": "Simple (1 + 8 = 9)",
+        "a": 1,
+        "b": 8,
+        "c": 9,
+        "rad_abc": 6,
+        "quality_q": 1.226294,
+        "log_c": 2.1972,
+        "log_eta_min": 0.4055,
+        "log_eta3": 3.0445,
+        "log_eta5": 6.7081,
+        "eta3_to_logc_ratio": 1.3856,
+        "eta5_to_logc_ratio": 3.053,
+        "all_odd_primes_dividing_abc": [
+          3
+        ],
+        "odd_primes_verified_total": 5,
+        "skipped_primes": 0,
+        "p2_v2_c": 0,
+        "p2_naive_eta2_v2": -1,
+        "p2_naive_passes_ks1": true,
+        "p2_frob2_pullback_v2": -1,
+        "p2_frob2_pullback_passes_ks1": true
+      },
+      {
+        "name": "Simple (1 + 48 = 49)",
+        "a": 1,
+        "b": 48,
+        "c": 49,
+        "rad_abc": 42,
+        "quality_q": 1.041242,
+        "log_c": 3.8918,
+        "log_eta_min": 0.1542,
+        "log_eta3": 6.6434,
+        "log_eta5": 13.8754,
+        "eta3_to_logc_ratio": 1.707,
+        "eta5_to_logc_ratio": 3.5653,
+        "all_odd_primes_dividing_abc": [
+          3,
+          7
+        ],
+        "odd_primes_verified_total": 5,
+        "skipped_primes": 0,
+        "p2_v2_c": 0,
+        "p2_naive_eta2_v2": -1,
+        "p2_naive_passes_ks1": true,
+        "p2_frob2_pullback_v2": -1,
+        "p2_frob2_pullback_passes_ks1": true
+      },
+      {
+        "name": "Simple (1 + 63 = 64)",
+        "a": 1,
+        "b": 63,
+        "c": 64,
+        "rad_abc": 42,
+        "quality_q": 1.112694,
+        "log_c": 4.1589,
+        "log_eta_min": 0.4212,
+        "log_eta3": 7.1874,
+        "log_eta5": 14.9631,
+        "eta3_to_logc_ratio": 1.7282,
+        "eta5_to_logc_ratio": 3.5979,
+        "all_odd_primes_dividing_abc": [
+          3,
+          7
+        ],
+        "odd_primes_verified_total": 5,
+        "skipped_primes": 0,
+        "p2_v2_c": 6,
+        "p2_naive_eta2_v2": 0,
+        "p2_naive_passes_ks1": false,
+        "p2_frob2_pullback_v2": 6,
+        "p2_frob2_pullback_passes_ks1": true
+      },
+      {
+        "name": "Simple (5 + 27 = 32)",
+        "a": 5,
+        "b": 27,
+        "c": 32,
+        "rad_abc": 30,
+        "quality_q": 1.018975,
+        "log_c": 3.4657,
+        "log_eta_min": 0.0645,
+        "log_eta3": 5.4582,
+        "log_eta5": 11.5727,
+        "eta3_to_logc_ratio": 1.5749,
+        "eta5_to_logc_ratio": 3.3392,
+        "all_odd_primes_dividing_abc": [
+          3,
+          5
+        ],
+        "odd_primes_verified_total": 5,
+        "skipped_primes": 0,
+        "p2_v2_c": 5,
+        "p2_naive_eta2_v2": 0,
+        "p2_naive_passes_ks1": false,
+        "p2_frob2_pullback_v2": 5,
+        "p2_frob2_pullback_passes_ks1": true
+      },
+      {
+        "name": "Classic (3 + 125 = 128)",
+        "a": 3,
+        "b": 125,
+        "c": 128,
+        "rad_abc": 30,
+        "quality_q": 1.426565,
+        "log_c": 4.852,
+        "log_eta_min": 1.4508,
+        "log_eta3": 8.5574,
+        "log_eta5": 17.7038,
+        "eta3_to_logc_ratio": 1.7637,
+        "eta5_to_logc_ratio": 3.6487,
+        "all_odd_primes_dividing_abc": [
+          3,
+          5
+        ],
+        "odd_primes_verified_total": 5,
+        "skipped_primes": 0,
+        "p2_v2_c": 7,
+        "p2_naive_eta2_v2": 0,
+        "p2_naive_passes_ks1": false,
+        "p2_frob2_pullback_v2": 7,
+        "p2_frob2_pullback_passes_ks1": true
+      },
+      {
+        "name": "Reyssat (2 + 3^10*109 = 23^5)",
+        "a": 2,
+        "b": 6436341,
+        "c": 6436343,
+        "rad_abc": 15042,
+        "quality_q": 1.629912,
+        "log_c": 15.6775,
+        "log_eta_min": 6.0589,
+        "log_eta3": 30.2563,
+        "log_eta5": 61.1004,
+        "eta3_to_logc_ratio": 1.9299,
+        "eta5_to_logc_ratio": 3.8973,
+        "all_odd_primes_dividing_abc": [
+          3,
+          23,
+          109
+        ],
+        "odd_primes_verified_total": 7,
+        "skipped_primes": 0,
+        "p2_v2_c": 0,
+        "p2_naive_eta2_v2": -1,
+        "p2_naive_passes_ks1": true,
+        "p2_frob2_pullback_v2": -1,
+        "p2_frob2_pullback_passes_ks1": true
+      },
+      {
+        "name": "de Weger (1 + 2*3^7 = 5^4*7)",
+        "a": 1,
+        "b": 4374,
+        "c": 4375,
+        "rad_abc": 210,
+        "quality_q": 1.567887,
+        "log_c": 8.3837,
+        "log_eta_min": 3.0366,
+        "log_eta3": 15.6683,
+        "log_eta5": 31.9243,
+        "eta3_to_logc_ratio": 1.8689,
+        "eta5_to_logc_ratio": 3.8079,
+        "all_odd_primes_dividing_abc": [
+          3,
+          5,
+          7
+        ],
+        "odd_primes_verified_total": 5,
+        "skipped_primes": 0,
+        "p2_v2_c": 0,
+        "p2_naive_eta2_v2": -1,
+        "p2_naive_passes_ks1": true,
+        "p2_frob2_pullback_v2": -1,
+        "p2_frob2_pullback_passes_ks1": true
+      },
+      {
+        "name": "Nitaj-1 (13*19^6 + 2^30*5 = 3^13*11^2*31)",
+        "a": 611596453,
+        "b": 5368709120,
+        "c": 5980305573,
+        "rad_abc": 2526810,
+        "quality_q": 1.526999,
+        "log_c": 22.5117,
+        "log_eta_min": 7.7693,
+        "log_eta3": 43.696,
+        "log_eta5": 88.0058,
+        "eta3_to_logc_ratio": 1.941,
+        "eta5_to_logc_ratio": 3.9093,
+        "all_odd_primes_dividing_abc": [
+          3,
+          5,
+          11,
+          13,
+          19,
+          31
+        ],
+        "odd_primes_verified_total": 7,
+        "skipped_primes": 0,
+        "p2_v2_c": 0,
+        "p2_naive_eta2_v2": -1,
+        "p2_naive_passes_ks1": true,
+        "p2_frob2_pullback_v2": -1,
+        "p2_frob2_pullback_passes_ks1": true
+      },
+      {
+        "name": "Browkin-Brzezinski (283 + 5^11*13^2 = 2^8*3^8*17^3)",
+        "a": 283,
+        "b": 8251953125,
+        "c": 8251953408,
+        "rad_abc": 1876290,
+        "quality_q": 1.580756,
+        "log_c": 22.8337,
+        "log_eta_min": 8.3889,
+        "log_eta3": 44.5688,
+        "log_eta5": 89.7254,
+        "eta3_to_logc_ratio": 1.9519,
+        "eta5_to_logc_ratio": 3.9295,
+        "all_odd_primes_dividing_abc": [
+          3,
+          5,
+          13,
+          17,
+          283
+        ],
+        "odd_primes_verified_total": 7,
+        "skipped_primes": 0,
+        "p2_v2_c": 8,
+        "p2_naive_eta2_v2": 0,
+        "p2_naive_passes_ks1": false,
+        "p2_frob2_pullback_v2": 8,
+        "p2_frob2_pullback_passes_ks1": true
+      }
+    ],
+    "naive_p2_ks1_failures_on_4_div_c": 4,
+    "frob2_pullback_all_pass": true
+  },
+  "function_field_mason_stothers_benchmark": {
+    "verified_cases": [
+      {
+        "case": "F_5[t]: t^3 + 1 = t^3 + 1",
+        "deg_c": 3,
+        "deg_W": 2,
+        "deg_sep_rad": 4,
+        "deg_full_rad": 4,
+        "mason_stothers_holds": true
+      },
+      {
+        "case": "F_5[t]: t^4 + (t+1)^4 = 2t^4 + 4t^3 + t^2 + 4t + 1",
+        "deg_c": 4,
+        "deg_W": 6,
+        "deg_sep_rad": 6,
+        "deg_full_rad": 6,
+        "mason_stothers_holds": true
+      },
+      {
+        "case": "F_5[t]: t^6 + (t+2)^3 = c (mixed p-power factor)",
+        "deg_c": 6,
+        "deg_W": 8,
+        "deg_sep_rad": 8,
+        "deg_full_rad": 8,
+        "mason_stothers_holds": true
+      },
+      {
+        "case": "F_7[t]: (t^2+1)^3 + t^5 = c",
+        "deg_c": 6,
+        "deg_W": 10,
+        "deg_sep_rad": 9,
+        "deg_full_rad": 9,
+        "mason_stothers_holds": true
+      },
+      {
+        "case": "F_7[t]: (t-1)^4*(t+2)^2 + (t+1)^6 = c",
+        "deg_c": 6,
+        "deg_W": 10,
+        "deg_sep_rad": 9,
+        "deg_full_rad": 9,
+        "mason_stothers_holds": true
+      }
+    ],
+    "frob_image_counterexample": {
+      "field": "F_5[t]",
+      "triple": "t^5 + 1 = (t+1)^5",
+      "W_vanishes": true,
+      "deg_c": 5,
+      "deg_full_rad": 2,
+      "mason_stothers_violated_on_frob_kernel": true
+    },
+    "status": "PASS"
+  },
+  "theorem_6_universal_witt_and_torsion_lift": {
+    "bijection_and_char_lift_primes": [
+      2,
+      3,
+      5,
+      7,
+      11
+    ],
+    "exhaustive_homomorphism_primes": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "total_ring_pairs_verified": 3123,
+    "dual_int_nontrivial_phi_dwork_checks": 9,
+    "status": "PASS"
+  },
+  "theorem_7_gate_o5_blowup_and_nogo": {
+    "even_pow_exp_bound_checks": 45,
+    "iterated_frob_local_ks1_checks": 54,
+    "multi_prime_product_checks": 18,
+    "constructive_nogo_witnesses": [
+      {
+        "kind": "single_p=3_m=1",
+        "c": 81005,
+        "violates_gate_O5": true
+      },
+      {
+        "kind": "single_p=3_m=2",
+        "c": 81005,
+        "violates_gate_O5": true
+      },
+      {
+        "kind": "single_p=5_m=1",
+        "c": 625007,
+        "violates_gate_O5": true
+      },
+      {
+        "kind": "single_p=5_m=2",
+        "c": 625007,
+        "violates_gate_O5": true
+      },
+      {
+        "kind": "single_p=7_m=1",
+        "c": 2401009,
+        "violates_gate_O5": true
+      },
+      {
+        "kind": "single_p=7_m=2",
+        "c": 2401009,
+        "violates_gate_O5": true
+      },
+      {
+        "kind": "frob2_pullback",
+        "c": 16004,
+        "violates_gate_O5": true
+      },
+      {
+        "kind": "multi_prime_[3,5]",
+        "c": 50625017,
+        "violates_gate_O5": true
+      }
+    ],
+    "status": "PASS"
+  }
+}
