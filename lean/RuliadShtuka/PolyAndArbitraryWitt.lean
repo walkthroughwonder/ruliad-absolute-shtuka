@@ -16,14 +16,17 @@
       Constructs arbitrary-length `p`-typical Witt vectors `W_{p,n}(F_p) = Fin n -> Fin p` for
       EVERY prime `p` (including `p = 2`) and EVERY length `n ≥ 1`, proves:
         1. The ghost/Teichmuller map `Θ_n(a) = (∑_{j=0}^{n-1} p^j a_j^{p^{n-1-j}}) mod p^n`
-           is a constructive bijective unital ring isomorphism `W_{p,n}(F_p) ≃ Z/p^nZ`,
-        2. Truncation `W_{p,n+1}(F_p) ↠ W_{p,n}(F_p)` is a surjective unital ring homomorphism
-           commuting with `Z/p^{n+1}Z ↠ Z/p^nZ` (via iterated LTE on Teichmuller powers),
-           forming the full `p`-adic inverse system whose limit is `Z_p`,
+           is a constructive Hensel-peeling bijection `W_{p,n}(F_p) ≃ Z/p^nZ`; transporting
+           the ring laws of `Z/p^nZ` along `Θ_n` (uniquely characterizing the Witt ring on
+           `F_p`, without separately defining multivariable universal polynomials `S_k, P_k`
+           for `n ≥ 3`) yields a full commutative unital ring isomorphism `W_{p,n}(F_p) ≃ Z/p^nZ`,
+        2. Direct coordinate truncation `π_n : W_{p,n+1}(F_p) ↠ W_{p,n}(F_p)` is a surjective
+           unital ring homomorphism commuting with `Z/p^{n+1}Z ↠ Z/p^nZ` (proved via iterated
+           LTE on Teichmuller powers), forming the full `p`-adic inverse system with limit `Z_p`,
         3. For every `k < n`, `p^k • 1_W = V^k(1) ≠ 0_W` (unit vector in coordinate `k`) while
            `p^n • 1_W = 0_W`,
-        4. At `n = 2`, `W_{p,2}(F_p)` agrees identically with the explicit carry-polynomial
-           ring `Witt2Fp p` from Theorem 6B!
+        4. At `n = 2`, this `Θ_2`-transported ring structure agrees identically with the explicit
+           carry-polynomial ring `Witt2Fp p` from Theorem 6B!
 -/
 import RuliadShtuka.UniversalWittTorsion
 

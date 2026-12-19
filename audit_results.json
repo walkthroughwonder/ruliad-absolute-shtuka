@@ -398,7 +398,7 @@
   "theorem_9_O4_ostrowski_classification": {
     "non_archimedean_ultrametric_checks": 2883,
     "archimedean_power_comparison_checks": 3888,
-    "standard_normalization_v2_eq_2_verified": true,
+    "dyadic_dedekind_cut_checks": 87,
     "status": "PASS"
   },
   "theorem_10_linear_combo_nogo_and_frey_szpiro": {

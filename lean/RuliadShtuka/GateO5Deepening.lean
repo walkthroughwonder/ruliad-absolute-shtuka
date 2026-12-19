@@ -4,21 +4,24 @@
     - Theorem 10A (`linear_combo_wronskian_violates_gate_O5`):
       Rules out UNCONDITIONALLY any fixed signed Z-linear combination
         `L(a, b) = ∑_{(p, c_p) ∈ terms} c_p * η_p(a, b)`
-      over ANY non-empty finite set of distinct odd primes `p` with nonzero integer
-      coefficients `c_p ∈ Z \ {0}`: even allowing arbitrary signed cancellation across
-      finitely many local Frobenius fibers, the largest prime `p_max` dominates
-      asymptotically (`c ≤ p_max * |L(1, b)|`) and strictly violates Gate (O5) for
+      of `m = 1` local odd-prime log-Wronskians `η_p` over ANY non-empty finite set of distinct
+      odd primes `p` with nonzero integer coefficients `c_p ∈ Z \ {0}`: even allowing arbitrary
+      signed cancellation across finitely many local Frobenius fibers, the largest prime `p_max`
+      dominates asymptotically (`c ≤ p_max * |L(1, b)|`) and strictly violates Gate (O5) for
       EVERY `K ∈ Nat` and EVERY rational exponent `r / q < 1` (`1 ≤ q, r < q`)!
     - Theorem 10B (`frey_c4_sandwich`, `gate_O5_implies_effective_szpiro`,
                    `gate_O5_universal_iff_modified_effective_szpiro`):
       Connects Gate (O5) directly to the Frey–Hellegouarch elliptic curve
-      `E_{a,b} : y^2 = x(x - a)(x + b)` via its normalized Weierstrass invariants
-      `freyC4 a b = a^2 + a*b + b^2` (`c_4(E_{a,b})/16`) and `freyDisc a b c = (a*b*c)^2`
-      (`Δ(E_{a,b})/16`):
+      `E_{a,b} : y^2 = x(x - a)(x + b)` via its normalized algebraic Weierstrass invariants
+      `freyC4 a b = a^2 + a*b + b^2` (`c_4(E_{a,b})/16`), `freyDisc a b c = (a*b*c)^2`
+      (`Δ(E_{a,b})/16`), and `rad(abc)`:
         1. Proves the exact sandwich `3 * c^2 ≤ 4 * freyC4 a b ≤ 4 * c^2` and `freyDisc ≤ c^6`,
-        2. Proves Gate (O5) implies BOTH classical Effective Szpiro and Modified Effective Szpiro,
+        2. Proves Gate (O5) implies BOTH Frey–Hellegouarch Effective Szpiro and Frey–Hellegouarch
+           Modified Effective Szpiro (for `(freyC4, freyDisc, rad(abc))`),
         3. Proves uniform Gate (O5) is STRICTLY LOGICALLY EQUIVALENT (⟺) to uniform
-           Modified Effective Szpiro (with explicit constant factor `2` via `c^6 ≤ 2^6 * freyC4^3`)!
+           Frey–Hellegouarch Modified Effective Szpiro (explicit constant factor `2` via
+           `c^6 ≤ 2^6 * freyC4^3`; distinct from general minimal-discriminant/conductor Szpiro
+           over all elliptic curves `E / Q`).
 -/
 import RuliadShtuka.GateO5NoGo
 
@@ -370,11 +373,11 @@ theorem nat_le_of_pow6_le {x y : Nat} (h : x ^ 6 ≤ y ^ 6) : x ≤ y := by
       exact hstep 5
     omega
 
-/-- Theorem 10B.1 (Gate O5 Implies Both Classical Effective Szpiro and Modified Effective Szpiro):
+/-- Theorem 10B.1 (Gate O5 Implies Frey–Hellegouarch Effective Szpiro & Modified Effective Szpiro):
     On ANY coprime positive triple `a + b = c`, if Gate (O5) holds with parameters `(K, q, r)`
-    (`1 ≤ K, 1 ≤ q, r < q`), then BOTH:
-      1. Classical Effective Szpiro: `(freyDisc a b c)^(q - r) ≤ K^(6*q) * (rad(abc))^(6*q)`,
-      2. Modified Effective Szpiro:  `(freyC4 a b)^(3*(q - r)) ≤ K^(6*q) * (rad(abc))^(6*q)`. -/
+    (`1 ≤ K, 1 ≤ q, r < q`), then BOTH normalized Frey–Hellegouarch Szpiro inequalities hold:
+      1. Frey–Hellegouarch Effective Szpiro: `(freyDisc a b c)^(q - r) ≤ K^(6*q) * (rad(abc))^(6*q)`,
+      2. Frey–Hellegouarch Modified Effective Szpiro: `(freyC4 a b)^(3*(q - r)) ≤ K^(6*q) * (rad(abc))^(6*q)`. -/
 theorem gate_O5_implies_effective_szpiro {a b c K q r : Nat}
     (ha : 0 < a) (hb : 0 < b) (hsum : a + b = c)
     (hcop : Nat.gcd a b = 1) (hK : 1 ≤ K) (hq : 1 ≤ q) (hrq : r < q)
@@ -399,11 +402,12 @@ theorem gate_O5_implies_effective_szpiro {a b c K q r : Nat}
     rw [hexp] at h1
     exact Nat.le_trans h1 hpow6
 
-/-- Theorem 10B.2 (Universal Gate O5 ⟺ Uniform Modified Effective Szpiro):
+/-- Theorem 10B.2 (Universal Gate O5 ⟺ Uniform Frey–Hellegouarch Modified Effective Szpiro):
     For ANY fixed rational distortion `r / q < 1` (`1 ≤ q, r < q`), uniform Gate (O5) over all
     coprime positive triples `a + b = c` is STRICTLY LOGICALLY EQUIVALENT to uniform
-    Modified Effective Szpiro on the Frey–Hellegouarch invariant `freyC4 a b = a^2 + a*b + b^2`
-    (with explicit constant conversion `K_S = K` forward and `K = 2 * K_S` backward)! -/
+    Frey–Hellegouarch Modified Effective Szpiro on `(freyC4 a b = a^2 + a*b + b^2, rad(abc))`
+    (explicit constant conversion `K_S = K` forward and `K = 2 * K_S` backward; distinct from
+    general minimal-discriminant/conductor Modified Szpiro over all elliptic curves `E / Q`)! -/
 theorem gate_O5_universal_iff_modified_effective_szpiro {q r : Nat}
     (hq : 1 ≤ q) (hrq : r < q) :
     (∃ K : Nat, 1 ≤ K ∧

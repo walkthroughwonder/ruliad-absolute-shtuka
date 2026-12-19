@@ -19,8 +19,10 @@
     - Theorem 8C (`FrobLiftRing.toDeltaRing`, `intDeltaRing`, `dualIntDeltaRing`,
                   `dualInt_p2_nondegenerate_distinguished_prism`):
       Every `p`-torsion-free `FrobLiftRing (R, φ)` is canonically a `DeltaRing R p`; and
-      `Z[ε]/(ε^2)` at `p = 2` with `ξ = 2 + ε` is a concrete, non-vacuous, non-degenerate
-      distinguished prism (`δ(2 + ε) = -1 - 2ε ∈ (Z[ε]/(ε^2))^×`, `2 • 1 ∉ (2 + ε)`).
+      `(Z[ε]/(ε^2), ξ = 2 + ε)` at `p = 2` is a concrete, non-vacuous, non-degenerate algebraic
+      distinguished `δ`-pair / pre-prism (`δ(2 + ε) = -1 - 2ε ∈ (Z[ε]/(ε^2))^×`, `2 • 1 ∉ (2 + ε)`),
+      whose `2`-adic completion `Z_2[ε]/(ε^2)` is a Bhatt–Scholze prism (derived `(p, I)`-adic
+      completeness is not formalized in Lean).
 -/
 import RuliadShtuka.LocalShtukaAndArchimedean
 import RuliadShtuka.UniversalWittTorsion
@@ -606,11 +608,13 @@ theorem isPrime_two_witness : IsPrime 2 := by
   have hpos : 0 < d := Nat.pos_of_dvd_of_pos hd (by omega)
   omega
 
-/-- Theorem 8C.2 (Concrete Non-Degenerate Distinguished Prism Witness):
+/-- Theorem 8C.2 (Concrete Non-Degenerate Algebraic Distinguished `δ`-Pair / Pre-Prism Witness):
     In the Joyal `δ`-ring `Z[ε]/(ε^2)` at `p = 2` (`dualIntDeltaRing 2`), the element
-    `ξ = 2 + ε = (2, 1)` is genuinely Bhatt–Scholze distinguished (`δ(ξ) = (-1, -2)`, with
-    explicit inverse `(-1, 2)`), obeys `2 • 1 = (2, 0) ∉ (ξ)`, and therefore has non-invariant
-    leg `φ(ξ) ∉ (ξ)` and `φ(ξ) ≠ ξ` derived purely from Theorem 8B! -/
+    `ξ = 2 + ε = (2, 1)` is genuinely distinguished (`δ(ξ) = (-1, -2)`, with explicit inverse
+    `(-1, 2)`), obeys `2 • 1 = (2, 0) ∉ (ξ)`, and therefore has non-invariant leg
+    `φ(ξ) ∉ (ξ)` and `φ(ξ) ≠ ξ` derived purely from Theorem 8B!
+    (Scope note: derived `(p, ξ)`-adic completeness is not formalized in Lean; the `2`-adic
+    completion `(Z_2[ε]/(ε^2), (2 + ε))` is the corresponding Bhatt–Scholze prism.) -/
 theorem dualInt_p2_nondegenerate_distinguished_prism :
     let D := dualIntDeltaRing 2 isPrime_two_witness
     let xi : Int × Int := (2, 1)

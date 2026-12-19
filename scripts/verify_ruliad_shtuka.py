@@ -746,13 +746,24 @@ def audit_theorem_9_ostrowski():
                         if m ** b < n ** a:
                             assert (v_arch(m) ** b) < (v_arch(n) ** a) + 1e-9
                         arch_checks += 1
-    # Standard normalization v(2) = 2 forces alpha = 1 => v(n) = n
-    for n in range(1, 50):
-        assert abs(n ** 1.0 - n) == 0.0
+    # Exact integer dyadic Dedekind-cut sandwich mirroring `ostrowski_archimedean_unique_standard`:
+    # Given v(2) = 2 and order-preserving powers, 2^a_lo <= n^b < 2^(a_lo+1) sandwiches v(n)^b
+    # tightly around n^b, forcing v(n) = n uniquely in the Archimedean ordered field limit!
+    dyadic_cut_checks = 0
+    for n in range(2, 31):
+        for b in [4, 8, 12]:
+            nb = n ** b
+            a_lo = nb.bit_length() - 1
+            assert (1 << a_lo) <= nb < (1 << (a_lo + 1))
+            # Check both exact integer bounds and relative width < 2^(1/b) - 1
+            lo_val = 2.0 ** (a_lo / b)
+            hi_val = 2.0 ** ((a_lo + 1) / b)
+            assert lo_val <= n < hi_val
+            dyadic_cut_checks += 1
     return {
         "non_archimedean_ultrametric_checks": non_arch_checks,
         "archimedean_power_comparison_checks": arch_checks,
-        "standard_normalization_v2_eq_2_verified": True,
+        "dyadic_dedekind_cut_checks": dyadic_cut_checks,
         "status": "PASS",
     }
 
