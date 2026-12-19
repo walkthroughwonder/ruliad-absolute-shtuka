@@ -1,23 +1,28 @@
 cff-version: 1.2.0
-title: "From Multiway Arithmetic Histories in the Ruliad to Absolute Shtuka Data over Spec(Z)-bar: Uniqueness, Four Sharp Obstructions, Torsion-Ring Lifts, and the Exact Diophantine Rigidity Gate"
-message: "If you use this zero-dependency Lean 4.37.1 formalization (55 uncached theorems), Python verification suite, or preprint, please cite it as below."
+title: "From Multiway Arithmetic Histories in the Ruliad to Absolute Shtuka Data over Spec(Z)-bar: Uniqueness, Four Sharp Obstructions, Torsion-Ring Lifts, Ostrowski Rigidity, and the Exact Diophantine Rigidity Gate"
+message: "If you use this zero-dependency Lean 4.37.1 formalization (74 uncached theorems), Python verification suite, or preprint, please cite it as below."
 type: software
 authors:
   - family-names: "Rosero"
     given-names: "Edwin"
     email: "edwinrosero@gmail.com"
     affiliation: "Independent Researcher"
+repository-code: "https://github.com/walkthroughwonder/ruliad-absolute-shtuka"
+url: "https://github.com/walkthroughwonder/ruliad-absolute-shtuka"
 date-released: "2026-12-18"
-version: "1.0.0"
+version: "1.1.0"
 license: MIT
 keywords:
   - ruliad
   - observer-coarse-graining
   - witt-vectors
   - dwork-lemma
+  - delta-rings
+  - ostrowski-theorem
   - shtuka
   - prismatic-cohomology
   - mason-stothers
   - abc-conjecture
+  - szpiro-conjecture
   - lean4
   - formal-verification

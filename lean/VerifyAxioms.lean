@@ -1,7 +1,7 @@
 /-
   VerifyAxioms.lean
   Uncached kernel verification target printing the exact dependency set of
-  all 55 flagship theorems in the Ruliad -> Absolute Shtuka formalization.
+  all 74 flagship theorems in the Ruliad -> Absolute Shtuka formalization.
   Checked by `run_certifying_pipeline.sh` via strict allowlist:
     depends on axioms ⊆ {propext, Classical.choice, Quot.sound} (or empty).
 -/
@@ -81,5 +81,32 @@ open RuliadShtuka.FieldStruct
 #print axioms multi_prime_product_violates_gate_O5
 #print axioms local_wronskian_exceeds_any_gate_O5_gluing
 
+-- Theorem 8 (Layer O3 Upgrade: Joyal Delta-Rings, Derived phi-Homomorphism & Distinguished Prisms) [5]
+#print axioms DeltaRing.phi_is_ring_end
+#print axioms DeltaRing.distinguished_implies_bhatt_scholze_prism
+#print axioms DeltaRing.distinguished_leg_non_invariant
+#print axioms FrobLiftRing.toDeltaRing
+#print axioms dualInt_p2_nondegenerate_distinguished_prism
+
+-- Theorem 9 (Layer O4 Upgrade: Full Ostrowski Classification on Z/Q & Archimedean Rigidity) [3]
+#print axioms AbsValOnInt.ostrowski_dichotomy
+#print axioms AbsValOnInt.ostrowski_archimedean_unique_standard
+#print axioms standardRatAbsVal_unique_witness
+
+-- Theorem 10 (Gate O5 Deepening: Arbitrary Signed Linear-Combo No-Go & Frey-Hellegouarch Szpiro Equivalence) [4]
+#print axioms linear_combo_wronskian_violates_gate_O5
+#print axioms frey_c4_sandwich
+#print axioms gate_O5_implies_effective_szpiro
+#print axioms gate_O5_universal_iff_modified_effective_szpiro
+
+-- Theorem 11 (Layer O2 Upgrade: Infinite-Dimensional Z[[X]] FrobLiftRing & Arbitrary-Length W_{p,n}(F_p) ≃ Z/p^nZ) [7]
+#print axioms seriesZFrobLiftRing_phi_nontrivial
+#print axioms seriesZ_general_dwork_witness
+#print axioms wittN_theta_bijection
+#print axioms wittN_Fp_iso_ZMod_p_pow
+#print axioms wittN_trunc_is_surjective_ring_hom
+#print axioms wittN_Fp_mixed_char_verschiebung
+#print axioms wittN_at_2_agrees_with_witt2
+
 def main : IO Unit :=
-  IO.println "All 55 flagship theorems checked cleanly under standard Lean 4 core logic."
+  IO.println "All 74 flagship theorems checked cleanly under standard Lean 4 core logic."

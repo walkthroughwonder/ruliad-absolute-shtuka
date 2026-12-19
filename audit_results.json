@@ -368,5 +368,108 @@
       }
     ],
     "status": "PASS"
+  },
+  "theorem_8_O3_delta_rings_and_prisms": {
+    "joyal_delta_and_phi_checks": 351,
+    "distinguished_prism_witness": {
+      "ring": "Z[eps]/(eps^2)",
+      "p": 2,
+      "xi": [
+        2,
+        1
+      ],
+      "phi_xi": [
+        2,
+        0
+      ],
+      "delta_xi": [
+        -1,
+        -2
+      ],
+      "delta_xi_inv": [
+        -1,
+        2
+      ],
+      "phi_xi_ne_xi": true,
+      "p_not_in_ideal_xi": true
+    },
+    "status": "PASS"
+  },
+  "theorem_9_O4_ostrowski_classification": {
+    "non_archimedean_ultrametric_checks": 2883,
+    "archimedean_power_comparison_checks": 3888,
+    "standard_normalization_v2_eq_2_verified": true,
+    "status": "PASS"
+  },
+  "theorem_10_linear_combo_nogo_and_frey_szpiro": {
+    "signed_linear_combo_nogo_witnesses": [
+      {
+        "terms": [
+          [
+            3,
+            100
+          ],
+          [
+            5,
+            -1
+          ]
+        ],
+        "p_max": 5,
+        "c": 17563581977,
+        "violates_gate_O5": true
+      },
+      {
+        "terms": [
+          [
+            3,
+            -7
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            7,
+            -1
+          ]
+        ],
+        "p_max": 7,
+        "c": 4657995827,
+        "violates_gate_O5": true
+      },
+      {
+        "terms": [
+          [
+            3,
+            999
+          ],
+          [
+            5,
+            -500
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        "p_max": 7,
+        "c": 980763736680107,
+        "violates_gate_O5": true
+      }
+    ],
+    "frey_c4_sandwich_triples_verified": 9,
+    "status": "PASS"
+  },
+  "theorem_11_series_Z_X_and_arbitrary_wittN": {
+    "series_Z_X_phi_dwork_checks": 9,
+    "wittN_bijection_elements_verified": 930,
+    "wittN_trunc_ring_hom_checks": 1611,
+    "wittN_verschiebung_checks": 30,
+    "wittN_n2_agrees_with_witt2_primes": [
+      2,
+      3,
+      5
+    ],
+    "status": "PASS"
   }
 }

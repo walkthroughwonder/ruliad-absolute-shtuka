@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
 LEAN_DIR="$ROOT_DIR/lean"
-EXPECTED_THEOREM_COUNT=55
+EXPECTED_THEOREM_COUNT=74
 
 echo "=== [1/4] Building Lean 4.37.1 Library Cleanly ==="
 cd "$LEAN_DIR"

@@ -1,12 +1,14 @@
-# GROK BOT AGENT HANDOFF — `ruliad-absolute-shtuka` (`v1.0.0`)
+# GROK BOT AGENT HANDOFF — `ruliad-absolute-shtuka` (`v1.1.0`)
 
 **Prepared for:** Autonomous posting agent (Grok / X posting bot)  
 **Author / Attribution:** Edwin Rosero (`edwinrosero@gmail.com`)  
-**Release Tag:** `v1.0.0` (2026-12-18)  
-**Repository Path:** `/Users/edwin/Documents/GEMINI/ruliad-absolute-shtuka`  
-**PDF Preprint:** `/Users/edwin/Documents/GEMINI/ruliad-absolute-shtuka/ruliad_absolute_shtuka_preprint.pdf` (6 pages, compiled from `preprint.tex`)  
-**Release Archive:** `/Users/edwin/Documents/GEMINI/ruliad-absolute-shtuka-v1.0.0.tar.gz` (with `.sha256` sidecar)  
-**Verification Status:** **PASS** — 4 rounds of independent adversarial audit closed (`0 CRITICAL · 0 HIGH · 0 MEDIUM · 0 LOW · 0 NIT`); **55/55** unique Lean 4.37.1 theorems verified uncached with zero external dependencies.
+**Release Tag:** `v1.1.0` (2026-12-18)  
+**Public GitHub Repository:** `https://github.com/walkthroughwonder/ruliad-absolute-shtuka`  
+**GitHub Release (`v1.1.0`):** `https://github.com/walkthroughwonder/ruliad-absolute-shtuka/releases/tag/v1.1.0`  
+**Local Repository Path:** `/Users/edwin/Documents/GEMINI/ruliad-absolute-shtuka`  
+**PDF Preprint:** `/Users/edwin/Documents/GEMINI/ruliad-absolute-shtuka/ruliad_absolute_shtuka_preprint.pdf` (compiled from `preprint.tex`, attached to GitHub Release `v1.1.0`)  
+**Release Archive:** `/Users/edwin/Documents/GEMINI/ruliad-absolute-shtuka-v1.1.0.tar.gz` (with `.sha256` sidecar, attached to GitHub Release `v1.1.0`)  
+**Verification Status:** **PASS** — **74/74** unique Lean 4.37.1 theorems verified uncached across **14 `.lean` files** with zero external dependencies, 0 warnings, 0 errors, 0 escape hatches.
 
 ---
 
@@ -23,24 +25,24 @@ This release **answers that exact question sharply and honestly**, separating wh
 ## 2. Hard Epistemic Guardrails (MANDATORY FOR POSTING AGENT)
 
 ### NEVER Claim (Instant Disqualification / Math-Inflation Violation)
-- **NEVER** claim we proved the $abc$ conjecture or effective $abc$.
+- **NEVER** claim we proved the $abc$ conjecture, effective $abc$, or Szpiro's conjecture.
 - **NEVER** claim we constructed an unconditional global absolute shtuka over $\overline{\mathrm{Spec}(\mathbb{Z})}$.
-- **NEVER** claim Lean 4 formalizes Fargues–Fontaine curves $X_{FF}$, perfectoid rings, Ostrowski's theorem, Haar measure, or multivariable polynomial rings $\mathbb{Z}[X_0, \dots, Y_0, \dots]$.
+- **NEVER** claim Lean 4 formalizes Fargues–Fontaine curves $X_{FF}$, perfectoid rings / initiality of $A_{\mathrm{inf}}(R)$, Haar measure (fixing $\alpha = 1$), or multivariable polynomial rings $\mathbb{Z}[X_0, \dots, Y_0, \dots]$. *(Note: as of `v1.1.0`, Lean DOES genuinely formalize Joyal $\delta$-rings deriving Bhatt–Scholze distinguishedness, full Ostrowski's theorem on $\mathbb{Z}/\mathbb{Q}$, univariate $\mathbb{Z}[[X]]$ with $\varphi(X) = X^p$, and arbitrary-length $W_{p,n}(\mathbb{F}_p) \cong \mathbb{Z}/p^n\mathbb{Z}$!)*
 - **NEVER** claim naive $\eta_2 = (a-b)/2$ works at $p = 2$ (we explicitly prove it **fails** whenever $4 \mid c$, and prove the $\mathrm{Frob}_2$-pullback $\eta_2^{(2)} = (a^2 - b^2)/2$ fixes it).
-- **NEVER** claim we proved categorical right-adjointness of Big Witt $W$ on arbitrary torsion rings inside Lean (that full functor is cited from Wilkerson 1982 / Joyal 1985 / Borger 2009; Lean proves it over $\mathbb{Z}$, general $p$-typical Dwork over any $p$-torsion-free $(R, \varphi)$, and explicitly $W_{p,2}(\mathbb{F}_p) \cong \mathbb{Z}/p^2\mathbb{Z}$).
+- **NEVER** claim we proved categorical right-adjointness of Big Witt $W$ on arbitrary torsion rings inside Lean (that full functor is cited from Wilkerson 1982 / Joyal 1985 / Borger 2009; Lean proves it over $\mathbb{Z}$, general $p$-typical Dwork over any $p$-torsion-free $(R, \varphi)$ incl. $\mathbb{Z}[[X]]$, and arbitrary-length $W_{p,n}(\mathbb{F}_p) \cong \mathbb{Z}/p^n\mathbb{Z}$ with surjective truncations).
 
 ### ALWAYS Ground Claims in These Exact Verified Facts
-1. **Zero-dependency Lean 4.37.1 kernel proof:** **55/55** unique flagship theorems verified **uncached** (`lake env lean VerifyAxioms.lean`) against `{propext, Classical.choice, Quot.sound}` (`2` pure zero-axiom theorems), `0` warnings, `0` errors, `0` `sorry`, `0` custom axioms, `0` `native_decide`, across `10` `.lean` files.
+1. **Zero-dependency Lean 4.37.1 kernel proof:** **74/74** unique flagship theorems verified **uncached** (`lake env lean VerifyAxioms.lean`) against `{propext, Classical.choice, Quot.sound}` (`2` pure zero-axiom theorems), `0` warnings, `0` errors, `0` `sorry`, `0` custom axioms, `0` `native_decide`, across `14` `.lean` files.
 2. **Layers (O1)–(O4) — What Lean Proves Directly:**
    - **(O1)** Prime-modular causal invariance forces uniquely $d = p^k$, minimal generator $\mathrm{Frob}_p(T) = T^p$, full polynomial `∃! k` over $\mathbb{F}_p$, and uniquely $P(T) = T$ in char $0$.
-   - **(O2)** Unique $\Lambda$-ring on $\mathbb{Z}$, exact Joyal–Buium $\delta_p$-calculus + carry $C_p$, Generalized Big-Witt / Dwork bijection $W(\mathbb{Z}) = \mathrm{Dwork}(\mathbb{Z})$, global Frobenius lift $\sigma_p$, full unital ring right-adjoint over $\mathbb{Z}$, Witt-coordinate ring transport, **general $p$-typical Dwork Lemma over ANY $p$-torsion-free Frobenius-lift ring $(R, \varphi)$** (witnessed by $\mathbb{Z}$ and non-trivial $\varphi \neq \mathrm{id}$ dual ring $\mathbb{Z}[\varepsilon]/(\varepsilon^2)$), and **explicit torsion-ring isomorphism $W_{p,2}(\mathbb{F}_p) \cong \mathbb{Z}/p^2\mathbb{Z}$** (all primes incl. $p = 2$) proving $p \cdot 1_W = (0, 1) \neq 0_W$ via $C_p$.
-   - **(O3)** Local $p$-typical Witt bijection $W_p(\mathbb{Z})$ + **0-axiom** ideal-theoretic prismatic leg lemma ($p \in (\xi, \varphi(\xi)) \land p \notin (\xi) \implies \varphi(\xi) \notin (\xi)$). *(Initiality of $A_{\mathrm{inf}}$ and Fargues's classification on $X_{FF}$ cited from Bhatt–Scholze 2022 & Fargues 2018.)*
-   - **(O4)** Product-Formula FTA determination of $(a/b)^k$, triangle inequality excluding every integer $k \ge 2$, and signed rational triangle inequality at $k = 1$. *(Ostrowski & Haar normalization for real $\alpha \in (0, 1]$ cited from literature.)*
+   - **(O2)** Unique $\Lambda$-ring on $\mathbb{Z}$, exact Joyal–Buium $\delta_p$-calculus + carry $C_p$, Generalized Big-Witt / Dwork bijection $W(\mathbb{Z}) = \mathrm{Dwork}(\mathbb{Z})$, global Frobenius lift $\sigma_p$, full unital ring right-adjoint over $\mathbb{Z}$, Witt-coordinate ring transport, **general $p$-typical Dwork Lemma over ANY $p$-torsion-free Frobenius-lift ring $(R, \varphi)$** (witnessed by $\mathbb{Z}$, $\mathbb{Z}[\varepsilon]/(\varepsilon^2)$, and **infinite-dimensional $\mathbb{Z}[[X]]$** with $\varphi(f)(X) = f(X^p) \neq f(X)$), explicit carry-polynomial $W_{p,2}(\mathbb{F}_p) \cong \mathbb{Z}/p^2\mathbb{Z}$, and **arbitrary-length inverse system $W_{p,n}(\mathbb{F}_p) \cong \mathbb{Z}/p^n\mathbb{Z}$** (all $p$ incl. $p = 2$, all $n \ge 1$) with surjective truncations $\pi_n$ and exact Verschiebung lifts $p^k \cdot 1_W = V^k(1) \neq 0_W$.
+   - **(O3)** Local $p$-typical Witt bijection $W_p(\mathbb{Z})$, **genuine Joyal $\delta$-rings (`DeltaRing A p`) deriving $\varphi$-homomorphism and Bhatt–Scholze distinguishedness `IsUnit (δ(ξ)) ⇒ p·1 ∈ (ξ, φ(ξ))`** + concrete witness $(\mathbb{Z}[\varepsilon]/(\varepsilon^2), 2 + \varepsilon)$ at $p = 2$, plus the **0-axiom** ideal-theoretic prismatic leg lemma ($\varphi(\xi) \notin (\xi)$). *(Initiality of $A_{\mathrm{inf}}$ and Fargues's classification on $X_{FF}$ cited from Bhatt–Scholze 2022 & Fargues 2018.)*
+   - **(O4)** **Full zero-dependency Ostrowski's theorem on $\mathbb{Z}/\mathbb{Q}$** (`ostrowski_dichotomy`: non-Archimedean ultrametric + unique $p$ with $v(n)=v(p)^{v_p(n)}$, OR Archimedean with power comparison) + $v(2) = 2 \Rightarrow v = |\cdot|_\infty$ (witnessed on scratch-built $\mathbb{Q}$), plus Product-Formula FTA determination of $(a/b)^k$ and triangle inequality excluding every integer $k \ge 2$. *(Haar normalization selecting real $\alpha = 1 \in (0, 1]$ cited from literature.)*
 3. **Real Function-Field Benchmark (Equicharacteristic $p$):** Zero-dependency formalization of `FieldStruct k`, $\mathbb{F}_p$, $k[t]$, $d/dt$, Leibniz rule, char-$p$ Frobenius kernel $(f^p)' = 0$, Euclidean division, constructive Bézout GCD with universal maximality `IsPolyGcd`, and **Snyder–Mason–Stothers** over $k[t]$ and $\mathbb{F}_p[t]$.
-4. **Over $\mathrm{Spec}(\mathbb{Z})$ — Four Sharp Obstructions, Exact Gate (O5) $\Longleftrightarrow$ Effective $abc$, and Unconditional No-Go Theorems:**
+4. **Over $\mathrm{Spec}(\mathbb{Z})$ — Four Sharp Obstructions, Exact Gate (O5) $\Longleftrightarrow$ Effective $abc$ $\Longleftrightarrow$ Modified Effective Szpiro, and Unconditional No-Go Theorems:**
    - Explicit proof that naive $\eta_2 = (a-b)/2$ **fails** `(KS-1)` whenever $4 \mid c$ (4/9 test triples), and that $\mathrm{Frob}_2$-pullback $\eta_2^{(2)} = (a^2 - b^2)/2$ restores `(KS-1)` unconditionally (9/9 pass).
-   - At the rational-divisor level, minimal gluing is unique up to $\pm 1$ ($\eta = \pm c/\mathrm{rad}(abc)$), and Gate (O5) is **logically equivalent ($\Longleftrightarrow$)** to uniform effective $abc$.
-   - **Unconditional No-Go (Theorem 7):** $2^{2k-2}|a^{2k} - b^{2k}| \ge c^{2k-1}$; EVERY iterated odd-prime Frobenius log-Wronskian $\eta_{p,m} = (a^{p^m-1} - b^{p^m-1})/p$ keeps full 3-case local `(KS-1)` parity yet blows up as $c^{p^m - 2}$; NO single-prime $\eta_{p,m}$, NO $\mathrm{Frob}_2$-pullback $\eta_2^{(2)}$, NO finite multi-prime product $\prod_{p \in S}\eta_p$, and NO constant rescaling thereof can ever satisfy Gate (O5).
+   - At the rational-divisor level, minimal gluing is unique up to $\pm 1$ ($\eta = \pm c/\mathrm{rad}(abc)$), and uniform Gate (O5) is **strictly logically equivalent ($\Longleftrightarrow$)** to both uniform effective $abc$ and **uniform Modified Effective Szpiro** on the Frey–Hellegouarch $c_4$-invariant (implying classical Effective Szpiro).
+   - **Unconditional No-Go (Theorems 7 & 10):** $2^{2k-2}|a^{2k} - b^{2k}| \ge c^{2k-1}$; EVERY iterated odd-prime Frobenius log-Wronskian $\eta_{p,m}$, $\mathrm{Frob}_2$-pullback $\eta_2^{(2)}$, finite multi-prime product $\prod_{p \in S}\eta_p$, **arbitrary non-empty finite signed $\mathbb{Z}$-linear combination $\sum_p c_p \eta_p$ ($c_p \in \mathbb{Z} \setminus \{0\}$)**, and constant rescaling thereof strictly violate Gate (O5).
 
 ---
 
@@ -48,20 +50,21 @@ This release **answers that exact question sharply and honestly**, separating wh
 
 ### Variant A — Direct Concise Reply (Single Post, X-ready)
 
-> Built and formally audited the exact map from multiway arithmetic histories in the ruliad to shtuka data over Spec(Z)-bar via 5 observer coarse-graining layers (O1)–(O5) — **55/55 zero-dependency Lean 4.37.1 theorems verified uncached** (0 sorry, 0 custom axioms, 0 warnings).
+> Built and formally audited the exact map from multiway arithmetic histories in the ruliad to shtuka data over Spec(Z)-bar via 5 observer coarse-graining layers (O1)–(O5) — **74/74 zero-dependency Lean 4.37.1 theorems verified uncached** across 14 Lean files (0 sorry, 0 custom axioms, 0 warnings).
 >
-> What the observer coarse-graining **unconditionally forces** (in Lean 4):
+> What observer coarse-graining **unconditionally forces** (in Lean 4):
 > • (O1) Prime Frobenius Frob_p(T)=T^p (and uniquely T in char 0)
-> • (O2) Big Witt / Dwork comonad W(Z)=Dwork(Z), Joyal–Buium δ_p + carry C_p, general p-typical Dwork over any p-torsion-free (R, φ), and explicit torsion lift W_{p,2}(F_p) ≅ Z/p^2Z (incl. p=2)
-> • (O3)–(O4) 0-axiom prismatic leg separation φ(ξ) ∉ (ξ), W_p(Z), and Product-Formula + triangle inequality on |·|_∞
+> • (O2) Big Witt / Dwork comonad W(Z)=Dwork(Z), Joyal–Buium δ_p + carry C_p, general p-typical Dwork over any p-torsion-free (R, φ) (incl. infinite-dim Z[[X]] with φ(X)=X^p), and arbitrary-length inverse system W_{p,n}(F_p) ≅ Z/p^nZ (all p incl. p=2, all n≥1) with Verschiebung p^k·1_W = V^k(1)
+> • (O3) Joyal δ-rings deriving φ-homomorphism & Bhatt–Scholze distinguishedness (IsUnit(δ(ξ)) ⇒ p∈(ξ,φ(ξ)) ⇒ φ(ξ)∉(ξ)) + concrete witness (Z[ε]/(ε^2), 2+ε) at p=2
+> • (O4) Full zero-dependency Ostrowski classification on Z/Q + v(2)=2 ⇒ v = |·|_∞ + Product-Formula
 > • Over F_p[t]: real from-scratch Snyder–Mason–Stothers with universal Bézout GCD maximality
 >
 > Where it **stops** over Spec(Z) (the exact open frontier):
-> • Four obstructions + explicit p=2 failure of naive η_2 when 4|c (fixed by Frob_2-pullback η_2^(2) = (a^2-b^2)/2)
-> • At the rational-divisor level, Gate (O5) ⟺ uniform effective abc
-> • Unconditional No-Go: 2^{2k-2}|a^{2k}-b^{2k}| ≥ c^{2k-1} rules out every iterated Frobenius Wronskian η_{p,m}, η_2^(2), finite multi-prime product, and constant rescaling from ever satisfying Gate (O5).
+> • Explicit p=2 failure of naive η_2 when 4|c (fixed by Frob_2-pullback η_2^(2) = (a^2-b^2)/2)
+> • At the rational-divisor level, Gate (O5) ⟺ uniform effective abc ⟺ Modified Effective Szpiro
+> • Unconditional No-Go: NO iterated Frobenius Wronskian η_{p,m}, η_2^(2), multi-prime product, arbitrary finite signed Z-linear combination ∑ c_p η_p, or constant rescaling can ever satisfy Gate (O5).
 >
-> So layers (O1)–(O4) genuinely derive the local/Witt/metric shtuka skeleton from observer coarse-graining, while global gluing at Gate (O5) over Spec(Z)-bar remains strictly open and non-local. Preprint + Lean 4 capsule attached.
+> Repo, Lean 4 capsule & PDF preprint (`v1.1.0`): https://github.com/walkthroughwonder/ruliad-absolute-shtuka
 
 ---
 
@@ -70,39 +73,42 @@ This release **answers that exact question sharply and honestly**, separating wh
 **Post 1/5 (Hook & Answer):**
 > You nailed the real missing link: the ruliad contains every multiway arithmetic history, whereas an absolute shtuka over Spec(Z)-bar requires rigid Frobenius data forcing Diophantine bounds.
 >
-> We formalized the exact observer coarse-graining map (O1)–(O5) in zero-dependency Lean 4.37.1 (**55/55 uncached theorems**, 0 sorry, 0 custom axioms, 4 rounds of adversarial audit). Here is what is forced unconditionally — and the exact wall where it stops. 🧵
+> We formalized the exact observer coarse-graining map (O1)–(O5) in zero-dependency Lean 4.37.1 (**74/74 uncached theorems** across 14 files, 0 sorry, 0 custom axioms). Here is what is forced unconditionally — and the exact wall where it stops. 🧵
+> https://github.com/walkthroughwonder/ruliad-absolute-shtuka
 
-**Post 2/5 (Layers O1–O4 + Torsion Lift):**
+**Post 2/5 (Layers O1–O4: Witt, Joyal δ-Rings, Full Ostrowski):**
 > 2/5 Locally & algebraically, observer coarse-graining leaves zero wiggle room:
 > • (O1) Modular causal invariance ⟺ d = p^k, minimal generator Frob_p(T)=T^p; char-0 polynomial invariance forces uniquely T.
-> • (O2) Cross-prime confluence forces W(Z) = Dwork(Z), commuting σ_p lifts, Joyal–Buium δ_p + carry C_p. We also proved general p-typical Dwork over ANY p-torsion-free (R, φ) (witnessed by Z and Z[ε]/(ε^2) with φ ≠ id) and explicitly built W_{p,2}(F_p) ≅ Z/p^2Z (incl. p=2) where C_p lifts char p into p·1_W = (0,1) ≠ 0.
-> • (O3)–(O4) 0-axiom prismatic leg separation φ(ξ) ∉ (ξ) + Product-Formula/triangle-inequality bounds on |·|_∞ (citing Bhatt–Scholze, Fargues, and Ostrowski/Haar for the geometric/analytic completions).
+> • (O2) Cross-prime confluence forces W(Z) = Dwork(Z), commuting σ_p lifts, Joyal–Buium δ_p + carry C_p, general p-typical Dwork over any p-torsion-free (R, φ) (incl. infinite-dim Z[[X]] with φ(X)=X^p), and arbitrary-length W_{p,n}(F_p) ≅ Z/p^nZ (incl. p=2) with surjective truncations & Verschiebung lifts p^k·1_W = V^k(1).
+> • (O3) Joyal δ-rings derive φ-homomorphism and Bhatt–Scholze distinguishedness IsUnit(δ(ξ)) ⇒ p∈(ξ,φ(ξ)) ⇒ φ(ξ)∉(ξ) (witnessed by (Z[ε]/(ε^2), 2+ε) at p=2).
+> • (O4) Full zero-dependency Ostrowski's theorem on Z/Q + v(2)=2 ⇒ v=|·|_∞ (citing Bhatt–Scholze/Fargues for A_inf/X_{FF} and Haar for α=1).
 
 **Post 3/5 (Real Function-Field Control):**
 > 3/5 Sanity check in equicharacteristic p: does this pipeline actually force Diophantine bounds where Frobenius IS geometric?
 >
 > Yes. In `FunctionFieldMason.lean` (1,251 lines, zero Mathlib), we built F_p, k[t], d/dt, Leibniz rule, char-p Frobenius kernel (f^p)'=0, Euclidean division, Bézout GCD with universal maximality `IsPolyGcd`, and proved Snyder–Mason–Stothers unconditionally over k[t] and F_p[t] — verified in Python alongside the Frobenius-kernel counterexample t^5+1 = (t+1)^5 where W=0.
 
-**Post 4/5 (Spec(Z) Obstructions, p=2 Fix & Gate O5 No-Go):**
+**Post 4/5 (Spec(Z) Obstructions, p=2 Fix, Szpiro & Gate O5 No-Go):**
 > 4/5 Over Spec(Z), four sharp obstructions expose the exact gap:
 > • Naive η_2=(a-b)/2 actually FAILS local (KS-1) whenever 4|c (proved in Lean, seen on 4/9 classic abc triples); pulling back along Frob_2 gives η_2^(2)=(a^2-b^2)/2, restoring (KS-1) on 9/9 triples.
-> • Rational-divisor gluing uniqueness (up to ±1) makes Gate (O5) logically ⟺ effective abc.
-> • Unconditional No-Go: 2^{2k-2}|a^{2k}-b^{2k}| ≥ c^{2k-1}. Every iterated Frobenius Wronskian η_{p,m} keeps 3-case local (KS-1) parity yet blows up as c^{p^m-2}. No single-prime η_{p,m}, η_2^(2), multi-prime product, or constant rescaling can ever satisfy Gate (O5).
+> • Uniform Gate (O5) is strictly ⟺ uniform effective abc ⟺ Modified Effective Szpiro (via exact Frey–Hellegouarch c_4-sandwich 3c^2 ≤ 4c_4 ≤ 4c^2).
+> • Unconditional No-Go: NO iterated Frobenius Wronskian η_{p,m}, η_2^(2), multi-prime product, arbitrary finite signed Z-linear combination ∑ c_p η_p, or constant rescaling can ever satisfy Gate (O5).
 
 **Post 5/5 (Conclusion & Reproducibility):**
-> 5/5 Bottom line: observer coarse-graining (O1)–(O4) uniquely extracts the Witt/prismatic/Arakelov skeleton of shtuka data from multiway histories — NOT an unconditional absolute shtuka over Spec(Z)-bar. Global Archimedean-to-p-adic cancellation at Gate (O5) is genuinely non-local and remains open (equivalent at divisor level to effective abc).
+> 5/5 Bottom line: observer coarse-graining (O1)–(O4) uniquely extracts the Witt/δ-ring/Ostrowski/Arakelov skeleton of shtuka data from multiway histories — NOT an unconditional absolute shtuka over Spec(Z)-bar. Global Archimedean-to-p-adic cancellation at Gate (O5) is genuinely non-local and remains open.
 >
-> Everything is reproducible in one command (`./run_certifying_pipeline.sh`): Lean 4.37.1 (zero deps, 55/55 uncached theorems, strict allowlist), Python audit (0 skipped primes incl. p=283 on Browkin–Brzeziński, 3,123 exhaustive W_{p,2}(F_p) pairs), 6-page LaTeX/PDF preprint, and SHA-256 manifest.
+> Reproducible in one command (`./run_certifying_pipeline.sh`): Lean 4.37.1 (zero deps, 74/74 uncached theorems, strict allowlist), Python audit, LaTeX/PDF preprint, and SHA-256 manifest:
+> https://github.com/walkthroughwonder/ruliad-absolute-shtuka/releases/tag/v1.1.0
 
 ---
 
 ### Variant C — Technical Abstract / Forum Dispatch (Wolfram Community / Research Thread)
 
-Use the Abstract + Section 1 ASCII architecture diagram from `MONOGRAPH.md` or attach `ruliad_absolute_shtuka_preprint.pdf` directly, paired with the one-command verification block:
+Use the Abstract + Section 1 ASCII architecture diagram from `MONOGRAPH.md` or link `https://github.com/walkthroughwonder/ruliad-absolute-shtuka/releases/tag/v1.1.0` directly, paired with the one-command verification block:
 
 ```bash
-tar -xzf ruliad-absolute-shtuka-v1.0.0.tar.gz
-cd ruliad-absolute-shtuka-v1.0.0
+tar -xzf ruliad-absolute-shtuka-v1.1.0.tar.gz
+cd ruliad-absolute-shtuka-v1.1.0
 shasum -a 256 -c sha256_manifest.txt
 ./run_certifying_pipeline.sh
 ```
@@ -112,23 +118,23 @@ shasum -a 256 -c sha256_manifest.txt
 ## 4. Adversarial Q&A Cheat Sheet (For Bot Replies in Thread)
 
 1. **Q: "Are you claiming you proved the abc conjecture or built an absolute shtuka over Spec(Z)?"**
-   - **A:** No — explicitly the opposite. We prove unconditionally that layers (O1)–(O4) force the Witt/Dwork/prismatic-leg/Product-Formula skeleton, prove real Snyder–Mason–Stothers over $\mathbb{F}_p[t]$, prove Gate (O5) $\Longleftrightarrow$ effective $abc$ at the rational-divisor level, and prove unconditionally (Theorem 7) that no local, iterated-Frobenius, multi-prime-product, or rescaled arithmetic Wronskian can ever satisfy Gate (O5). Global geometric gluing over $\overline{\mathrm{Spec}(\mathbb{Z})}$ remains open.
+   - **A:** No — explicitly the opposite. We prove unconditionally that layers (O1)–(O4) force the Witt/$\delta$-ring/Ostrowski/Product-Formula skeleton, prove real Snyder–Mason–Stothers over $\mathbb{F}_p[t]$, prove Gate (O5) $\Longleftrightarrow$ effective $abc$ $\Longleftrightarrow$ Modified Effective Szpiro, and prove unconditionally (Theorems 7 & 10) that no local, iterated-Frobenius, multi-prime-product, signed $\mathbb{Z}$-linear combination, or rescaled arithmetic Wronskian can ever satisfy Gate (O5). Global geometric gluing over $\overline{\mathrm{Spec}(\mathbb{Z})}$ remains open.
 2. **Q: "Doesn't the Dwork ghost-map bijection fail on torsion rings like $\mathbb{F}_p$?"**
-   - **A:** Yes — and we address that directly in `UniversalWittTorsion.lean`: Theorem 6A proves the general $p$-typical Dwork Lemma over *any* $p$-torsion-free Frobenius-lift ring $(R, \varphi)$ (witnessed concretely by $\mathbb{Z}$ and $\mathbb{Z}[\varepsilon]/(\varepsilon^2)$ with $\varphi \neq \mathrm{id}$), and Theorem 6B/6C explicitly constructs $W_{p,2}(\mathbb{F}_p) \cong \mathbb{Z}/p^2\mathbb{Z}$ directly over the torsion field $\mathbb{F}_p$ via the observer carry $C_p$ (including $p = 2$), showing $p \cdot 1_W = (0, 1) \neq 0_W$. Full categorical right-adjointness of Big Witt on arbitrary torsion rings is cited from Wilkerson/Joyal/Borger.
+   - **A:** Yes — and we address that directly in `UniversalWittTorsion.lean` and `PolyAndArbitraryWitt.lean`: Theorem 6A proves the general $p$-typical Dwork Lemma over *any* $p$-torsion-free Frobenius-lift ring $(R, \varphi)$ (witnessed concretely by $\mathbb{Z}$, $\mathbb{Z}[\varepsilon]/(\varepsilon^2)$, and infinite-dimensional $\mathbb{Z}[[X]]$ with $\varphi(X)=X^p$), Theorem 6B builds explicit carry-polynomial $W_{p,2}(\mathbb{F}_p) \cong \mathbb{Z}/p^2\mathbb{Z}$, and Theorem 11B builds the **arbitrary-length inverse system $W_{p,n}(\mathbb{F}_p) \cong \mathbb{Z}/p^n\mathbb{Z}$** for all primes $p$ (incl. $p=2$) and all $n \ge 1$ with surjective truncations $\pi_n$ and exact Verschiebung lifts $p^k \cdot 1_W = V^k(1) \neq 0_W$. Full categorical right-adjointness of Big Witt on arbitrary torsion rings is cited from Wilkerson/Joyal/Borger.
 3. **Q: "Wait — does $\eta_p = (a^{p-1} - b^{p-1})/p$ work at $p = 2$?"**
    - **A:** No! Naive $\eta_2 = (a - b)/2$ fails `(KS-1)` whenever $4 \mid c$ (`arithWronskian_p2_fails_KS1`, verified on 4/9 test triples including Browkin–Brzeziński). Pulling back along $\mathrm{Frob}_2(x) = x^2$ gives $\eta_2^{(2)} = W_2(a^2, b^2)/(a^2 b^2) = (a^2 - b^2)/2$, which restores `(KS-1)` at $p = 2$ unconditionally (`frob2_pullback_wronskian_matches_KS1`, 9/9 pass).
 4. **Q: "Did you actually formalize Fargues–Fontaine curves or Ostrowski's theorem in Lean?"**
-   - **A:** No, and `ADVERSARIAL_AUDIT.md` explicitly separates Lean-proved algebraic cores from cited theorems. Lean proves the 0-axiom ideal-theoretic prismatic leg lemma (`p ∈ (ξ, φ(ξ)) ∧ p ∉ (ξ) ⇒ φ(ξ) ∉ (ξ)`), $W_p(\mathbb{Z})$, FTA Product-Formula cancellation, and triangle-inequality exclusion of integer powers $k \ge 2$; Bhatt–Scholze initiality of $A_{\mathrm{inf}}$, Fargues's $X_{FF}$ bundle classification, Ostrowski, and Haar normalization are explicitly cited.
+   - **A:** As of `v1.1.0`, **Ostrowski's theorem IS formally proved from scratch in Lean 4** (`Ostrowski.lean`: `AbsValOnInt.ostrowski_dichotomy` + `ostrowski_archimedean_unique_standard`, witnessed on scratch-built $\mathbb{Q}$), and **Joyal $\delta$-rings + derived Bhatt–Scholze distinguished prisms ARE formally proved** (`DeltaRingPrisms.lean`: `DeltaRing.phi_is_ring_end`, `distinguished_implies_bhatt_scholze_prism`, witnessed by $(\mathbb{Z}[\varepsilon]/(\varepsilon^2), 2+\varepsilon)$ at $p=2$). Fargues–Fontaine curves $X_{FF}$, initiality of $A_{\mathrm{inf}}(R)$, and Haar normalization fixing $\alpha = 1$ remain explicitly cited from literature (`ADVERSARIAL_AUDIT.md`).
 5. **Q: "Is the Mason–Stothers proof in Lean real or a toy axiomatized wrapper?"**
    - **A:** Real from-scratch proof (`FunctionFieldMason.lean`, 1,251 lines, zero Mathlib): `FieldStruct k`, concrete `fpField p hp`, polynomial ring $k[t]$, `pDeriv`, Leibniz rule, `(f^p)' = 0`, Euclidean division, constructive Bézout GCD with universal maximality `IsPolyGcd` (ruling out unit witnesses), and Snyder–Mason–Stothers over $k[t]$ and $\mathbb{F}_p[t]$.
 6. **Q: "How can I verify there are no hidden `sorry`, custom axioms, or `native_decide` cheats?"**
-   - **A:** Run `./run_certifying_pipeline.sh`. Gate 2 strips comments/strings and scans all 10 `.lean` files for `sorry/admit/axiom/native_decide/unsafe/partial/implemented_by/@[extern]/opaque`; Gate 3 runs uncached `lake env lean VerifyAxioms.lean` with strict whole-record stdout validation checking all **55/55** unique theorems against `{propext, Classical.choice, Quot.sound}`.
+   - **A:** Run `./run_certifying_pipeline.sh`. Gate 2 strips comments/strings and scans all 14 `.lean` files for `sorry/admit/axiom/native_decide/unsafe/partial/implemented_by/@[extern]/opaque`; Gate 3 runs uncached `lake env lean VerifyAxioms.lean` with strict whole-record stdout validation checking all **74/74** unique theorems against `{propext, Classical.choice, Quot.sound}`.
 
 ---
 
 ## 5. Posting Checklist for Bot Operator
 
-- [ ] Confirm public repo URL / PDF attachment link (if uploading tarball/PDF to GitHub or Zenodo before posting, insert the live URL into Variant A/B/C).
-- [ ] Attach `ruliad_absolute_shtuka_preprint.pdf` (6 pages, 160 KB) or link to GitHub release `v1.0.0`.
+- [x] Public GitHub repository live: `https://github.com/walkthroughwonder/ruliad-absolute-shtuka`
+- [x] GitHub Release `v1.1.0` published with `ruliad-absolute-shtuka-v1.1.0.tar.gz`, `.sha256`, and `ruliad_absolute_shtuka_preprint.pdf`.
 - [ ] Verify the draft contains **zero** violations of Section 2 ("NEVER Claim").
 - [ ] Obtain Edwin's sign-off before live publication if operator policy requires human approval.
