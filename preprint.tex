@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[margin=0.86in]{geometry}
+\usepackage[margin=0.78in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{graphicx}
 \usepackage{booktabs,array,longtable}
@@ -39,21 +39,21 @@
 \emergencystretch=3.5em
 
 \title{\textbf{From Multiway Arithmetic Histories in the Ruliad to Absolute Shtuka Data over $\overline{\Spec(\Z)}$:}\\[4pt]
-\large Uniqueness, Four Sharp Obstructions, Joyal $\delta$-Prisms, Ostrowski Rigidity, Torsion Lifts, and Gate~(O5)}
+\large Uniqueness, Universal Witt Polynomials, Complete Prisms, Ostrowski Rigidity, and Gate~(O5)}
 
 \author{Edwin Rosero\\
 \small Independent Researcher \quad $\cdot$ \quad \texttt{edwinrosero@gmail.com}\\
 \small \url{https://github.com/walkthroughwonder/ruliad-absolute-shtuka}}
 
-\date{December 19, 2026 \quad (Release \texttt{v1.1.1} --- 74/74 Uncached Lean~4.37.1 Theorems)}
+\date{December 29, 2026 \quad (Release \texttt{v1.2.0} --- 91/91 Uncached Lean~4.37.1 Theorems)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We analyze the mathematical map from unconstrained multiway arithmetic histories in the ruliad ($\mathcal{R}_{\mathrm{arith}}$) to shtuka data over $\overline{\Spec(\Z)}$ via observer coarse-graining ($\mathcal{Q}_{\mathcal{O}}$). Throughout, we maintain a strict boundary between (A)~theorems machine-checked from scratch in zero-dependency Lean~4.37.1 (\textbf{74 flagship theorems} across 14 files verified uncached against the standard allowlist $\{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}$ with $0$ warnings, $0$ \code{sorry}, $0$ custom axioms, and $0$ escape hatches), (B)~established theorems cited from arithmetic geometry, and (C)~the open global rigidity frontier over $\overline{\Spec(\Z)}$.
+We analyze the mathematical map from unconstrained multiway arithmetic histories in the ruliad ($\mathcal{R}_{\mathrm{arith}}$) to shtuka data over $\overline{\Spec(\Z)}$ via observer coarse-graining ($\mathcal{Q}_{\mathcal{O}}$). Throughout, we maintain a strict boundary between (A)~theorems machine-checked from scratch in zero-dependency Lean~4.37.1 (\textbf{91 flagship theorems} across 17 files verified uncached against the standard allowlist $\{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}$ with $0$ warnings, $0$ \code{sorry}, $0$ custom axioms, and $0$ escape hatches), (B)~established theorems cited from arithmetic geometry, and (C)~the open global rigidity frontier over $\overline{\Spec(\Z)}$.
 
-We establish a sharp four-part structural result: (1)~Across observer layers (O1)--(O4), prime-modular causal invariance forces prime Frobenius $\Frob_p(T)=T^p$; cross-prime confluence forces the Big Witt / Dwork comonad $W(\Z)=\Dwork(\Z)$ and Joyal--Buium $\delta_p$-calculus (extended to any $p$-torsion-free $(R,\varphi)$ including infinite-dimensional $\Z[[X]]$ with $\varphi(f)(X)=f(X^p)$, explicit carry-polynomial $W_{p,2}(\F_p)\cong\Z/p^2\Z$, and the arbitrary-length inverse system $W_{p,n}(\F_p)\cong\Z/p^n\Z$ via $\Theta_n$-transported ring laws for $n\ge 3$ with LTE truncations and Verschiebung $p^k\cdot 1_W = V^k(1)$ for all $p$ incl.\ $p=2$); genuine Joyal $\delta$-rings \emph{derive} $\varphi$-homomorphism and Bhatt--Scholze distinguishedness $\mathrm{IsUnit}(\delta(\xi))\Rightarrow p\in(\xi,\varphi(\xi))\Rightarrow\varphi(\xi)\notin(\xi)$ (with algebraic pre-prism witness $(\Z[\varepsilon]/(\varepsilon^2),2+\varepsilon)$ at $p=2$); and a zero-dependency proof of \textbf{Ostrowski's theorem on $\Z$} (extending uniquely to $\Q$) plus $v(2)=2\Rightarrow v=|\cdot|_\infty$ and Product-Formula/triangle-inequality bounds pin down $|\cdot|_\infty$. (2)~In equicharacteristic~$p$, a zero-dependency Lean formalization of $k[t]$, $\F_p[t]$, $d/dt$, Bézout GCD with universal maximality, and Snyder--Mason--Stothers confirms the pipeline unconditionally. (3)~Over $\Spec(\Z)$, four sharp obstructions---including an explicit proof of naive $\eta_2$ failure when $4\mid c$ and its $\Frob_2$-pullback fix $\eta_2^{(2)}=(a^2-b^2)/2$---isolate the missing global rigidity at Gate~(O5), which at the rational-divisor level is logically equivalent ($\Longleftrightarrow$) to both uniform effective $abc$ and uniform \textbf{Frey--Hellegouarch Modified Effective Szpiro} on $(c_4(a,b)=a^2+ab+b^2,\rad(abc))$. (4)~Unconditional No-Go theorems prove $2^{2k-2}|a^{2k}-b^{2k}|\ge c^{2k-1}$ and rule out every single-prime iterated Frobenius log-Wronskian $\eta_{p,m}$, $\eta_2^{(2)}$, finite multi-prime product $\prod_{p\in S}\eta_p$, \textbf{arbitrary finite signed $\Z$-linear combination $\sum_p c_p\eta_p$ of $m=1$ odd-prime $\eta_p$}, and constant rescaling thereof from realizing Gate~(O5).
+We establish a sharp four-part structural result: (1)~Across observer layers (O1)--(O4), prime-modular causal invariance forces prime Frobenius $\Frob_p(T)=T^p$; cross-prime confluence forces the Big Witt / Dwork comonad $W(\Z)=\Dwork(\Z)$, Joyal--Buium $\delta_p$-calculus, general $p$-typical Dwork over any $p$-torsion-free $(R,\varphi)$ (witnessed on $\Z$, $\Z[\varepsilon]/(\varepsilon^2)$, $\Z[[X]]$, and countably infinite-variable \code{MvPolyZ} $\cong\Z[X_2,X_3,\dots]$), \textbf{Witt's universal integral polynomials $S_k,N_k,P_k$} yielding \textbf{all 8 commutative unital ring laws on $W_p(R)$ over ANY commutative ring $R$} (incl.\ arbitrary torsion rings) and independent-polynomial $W_{p,n}^{\mathrm{poly}}(\F_p)\cong\Z/p^n\Z$ for all primes $p$ and all lengths $n\ge 1$; genuine Joyal $\delta$-rings + constructive $\Z_p$ and $\Z_p[\varepsilon]/(\varepsilon^2)$ yield a \textbf{genuinely $(2,\xi)$-adically complete Bhatt--Scholze oriented prism $(\Z_2[\varepsilon]/(\varepsilon^2),(2+\varepsilon))$} deriving $\varphi(\xi)\notin(\xi)$; and a zero-dependency proof of \textbf{Ostrowski's theorem on $\Z$} (extending uniquely to $\Q$) plus $v(2)=2\Rightarrow v=|\cdot|_\infty$ and Product-Formula/triangle-inequality bounds pin down $|\cdot|_\infty$. (2)~In equicharacteristic~$p$, a zero-dependency Lean formalization of $k[t]$, $\F_p[t]$, $d/dt$, Bézout GCD with universal maximality, and Snyder--Mason--Stothers confirms the pipeline unconditionally. (3)~Over $\Spec(\Z)$, four sharp obstructions---including explicit proof of naive $\eta_2$ failure when $4\mid c$ and its $\Frob_2$-pullback fix $\eta_2^{(2)}=(a^2-b^2)/2$---isolate the missing global rigidity at Gate~(O5), which at the rational-divisor level is strictly equivalent ($\Longleftrightarrow$) to uniform effective $abc$ and---via \textbf{Silverman's exact minimal integral Frey--Hellegouarch model} ($\gcd(c_4,\Delta_{\min})=1$ at all primes incl.\ $p=2$, exact $p=2$ conductor shift $32\mid b$ vs.\ $16\parallel b$)---strictly equivalent to \textbf{minimal-invariant / exact-semistable-conductor Frey--Hellegouarch Modified Effective Szpiro}. (4)~Unconditional No-Go theorems prove $2^{2k-2}|a^{2k}-b^{2k}|\ge c^{2k-1}$ and rule out every single-prime iterated Frobenius log-Wronskian $\eta_{p,m}$, $\eta_2^{(2)}$, finite multi-prime product $\prod_{p\in S}\eta_p$, \textbf{mixed-iterate signed $\Z$-linear combination $\sum c_{p,m}\eta_{p,m}+c_2\eta_2^{(2)}$} (nonzero top-degree rational coefficient), and \textbf{rational ratio $L_{\mathrm{num}}/L_{\mathrm{den}}$} ($\deg L_{\mathrm{num}}\ge\deg L_{\mathrm{den}}+1$) from realizing Gate~(O5).
 \end{abstract}
 
 \section{Architecture and Exact Epistemic Boundary}
@@ -69,14 +69,15 @@ A central obstruction to unifying Wolfram's multiway ruliad with arithmetic-geom
         |  Q_{O1}: Prime-Modular Causal Invariance  [LEAN 4: FrobeniusUniqueness.lean]
         v
   Prime Frobenius Monoids <Frob_p : x |-> x^p>  (unique minimal generator at each p)
-        |  Q_{O2}: Cross-Prime Confluence + Cofree Coarse-Graining + Z[[X]] & W_{p,n}(F_p)
-        |          [LEAN 4: BigWittDwork + UniversalWittTorsion + PolyAndArbitraryWitt]
-        |          [CITED for full torsion functor: Wilkerson 1982, Joyal 1985, Borger 2009]
+        |  Q_{O2}: Cross-Prime Confluence + Universal Witt Polynomials S_k, N_k, P_k + W_p(R)
+        |          [LEAN 4: BigWittDwork + UniversalWittTorsion + PolyAndArbitraryWitt
+        |                   + UniversalWittPolynomials (all R, independent W_{p,n}(F_p))]
+        |          [CITED for full Big-Witt torsion adjunction: Wilkerson/Joyal/Borger]
         v
-  Big Witt Comonad W(Z) = Dwork(Z) with commuting Frobenii sigma_p((w_n)) = (w_{pn})
-        |  Q_{O3}: Local p-Typical Witt, Joyal delta-Rings & Derived Distinguished Pre-Prisms
-        |          [LEAN 4: LocalShtukaAndArchimedean + DeltaRingPrisms (derived prism leg)]
-        |          [CITED: Bhatt-Scholze 2022 (completeness, A_inf); Fargues 2018 (X_FF)]
+  Big Witt Comonad W(Z) = Dwork(Z) & Universal Polynomial Ring W_p(R) for ALL Rings R
+        |  Q_{O3}: Local p-Typical Witt, Joyal delta-Rings, Z_p, & Complete Oriented Prisms
+        |          [LEAN 4: LocalShtukaAndArchimedean + DeltaRingPrisms + CompletedPrisms]
+        |          [CITED: Bhatt-Scholze 2022 (non-Noetherian derived, A_inf); Fargues 2018]
         v
   Local p-adic Shtuka Bases (A_inf(R), ker theta_p, X_{FF,p}) at every prime p
         |  Q_{O4}: Full Ostrowski Classification on Z (-> Q) + Product-Formula Determination
@@ -87,9 +88,10 @@ A central obstruction to unifying Wolfram's multiway ruliad with arithmetic-geom
         |  Q_{O5}: Global Gluing + Sub-Linear Arithmetic KS Distortion
         |          * Over F_p[t]: REAL SNYDER-MASON-STOTHERS PROVED IN LEAN 4
         |          * Over Spec(Z): OPEN FRONTIER (rational-divisor IFF with effective abc AND
-        |                          Frey-Hellegouarch Modified Szpiro; unconditional single/iterated/
-        |                          product/m=1 signed linear-combo No-Go proved in Lean 4;
-        |                          geometric gluing of {X_{FF,p}} with infty remains open)
+        |                          Silverman minimal-conductor Frey-Hellegouarch Szpiro;
+        |                          unconditional single/iterated/product/mixed-iterate/
+        |                          rational-ratio No-Go proved in Lean 4; geometric gluing
+        |                          of {X_{FF,p}} with infty & general non-Frey Szpiro open)
         v
   Absolute Shtuka S_abs(Spec(Z)-bar) forcing Effective Diophantine Bounds
 \end{Verbatim}
@@ -124,7 +126,7 @@ In \code{BigWittDwork.lean}, we prove from scratch:
 In \code{LocalShtukaAndArchimedean.lean}, Lean machine-checks:
 \begin{itemize}[leftmargin=1.5em,nosep]
   \item \textbf{Local $p$-typical Witt bijection \& lifting} (\code{pTypicalDwork\_unique\_witt}, \code{pTypical\_universal\_uniqueness}).
-  \item \textbf{Ideal-theoretic prismatic leg lemma} (\code{prism\_leg\_non\_invariant}, \code{prism\_phi\_xi\_ne\_xi}, \textbf{0 Lean axioms}): in any commutative unital ring with ring endomorphism $\varphi$ and element $\xi$ obeying Bhatt--Scholze's prism condition $p\in(\xi,\varphi(\xi))$, if $p\notin(\xi)$ then $\varphi(\xi)\notin(\xi)$ and $\varphi(\xi)\neq\xi$. \emph{(Section~\ref{sec:upgrades}, Theorem~8 derives both $\varphi$-homomorphism and $p\in(\xi,\varphi(\xi))$ directly from Joyal's $\delta$-ring axioms; initiality of $(A_{\mathrm{inf}}(R),\ker\theta)$ in $(R)_\triangle$ and Fargues's classification on $X_{FF}$ remain cited from~\cite{BhattScholze2022,Fargues2018}.)}
+  \item \textbf{Ideal-theoretic prismatic leg lemma} (\code{prism\_leg\_non\_invariant}, \code{prism\_phi\_xi\_ne\_xi}, \textbf{0 Lean axioms}): in any commutative unital ring with ring endomorphism $\varphi$ and element $\xi$ obeying Bhatt--Scholze's prism condition $p\in(\xi,\varphi(\xi))$, if $p\notin(\xi)$ then $\varphi(\xi)\notin(\xi)$ and $\varphi(\xi)\neq\xi$. \emph{(Section~\ref{sec:upgrades}, Theorem~8 derives both $\varphi$-homomorphism and $p\in(\xi,\varphi(\xi))$ directly from Joyal's $\delta$-ring axioms, and Section~\ref{sec:v120}, Theorem~14 constructs a concrete $(2,\xi)$-adically complete oriented prism witness; non-Noetherian derived completeness, initiality of $(A_{\mathrm{inf}}(R),\ker\theta)$ in $(R)_\triangle$, and Fargues's classification on $X_{FF}$ remain cited from~\cite{BhattScholze2022,Fargues2018}.)}
   \item \textbf{Product-Formula \& triangle-inequality determination of $|\cdot|_\infty$} (\code{archimedean\_norm\_parametric\_pow}, \code{archimedean\_norm\_unique\_from\_product\_formula}, \code{triangle\_ineq\_rules\_out\_integer\_pow\_ge\_two}, \code{signed\_rat\_triangle\_ineq}): given $\prod_p |n|_p^k = (\prod_{p\le n} p^{v_p(n)})^{-k}$ ($k\in\N_{>0}$), FTA forces $N_\infty(a/b)=(a/b)^k$, every integer $k\ge 2$ fails the triangle inequality on $1+1=2$, and $k=1$ satisfies $|x+y|\le |x|+|y|$. \emph{(Section~\ref{sec:upgrades}, Theorem~9 proves Ostrowski's classification on $\Z/\Q$ and $v(2)=2\Rightarrow v=|\cdot|_\infty$ in Lean; only Haar normalization selecting real $\alpha=1\in(0,1]$ remains cited.)}
 \end{itemize}
 
@@ -213,7 +215,7 @@ Let $(R,\varphi)$ be any commutative unital $p$-torsion-free ring equipped with 
 \end{enumerate}
 Concrete non-vacuous witnesses verified in \code{VerifyAxioms.lean}: \code{intFrobLiftRing} ($\Z$, $\varphi=\mathrm{id}$, via \code{intFrobLiftRing\_dwork\_witness}) and \code{dualIntFrobLiftRing} ($\Z[\varepsilon]/(\varepsilon^2)$, $\varphi(a+b\varepsilon)=a\neq\mathrm{id}$, via \code{dualIntFrobLiftRing\_phi\_nontrivial}).
 \end{theorem}
-\noindent\emph{Scope note:} Instantiating Theorem~6A on multivariable polynomial rings $\Z[X_0,\dots,Y_0,\dots]$ with $\varphi(X_i)=X_i^p$ gives Witt's integrality of universal polynomials $S_k, P_k$ for all $k$; the multivariable polynomial ring instance itself is standard algebra, not separately constructed in Lean.
+\noindent\emph{Upgrade in \texttt{v1.2.0}:} Section~\ref{sec:v120} (Theorem~12) explicitly constructs the countably infinite-variable integer polynomial ring \code{MvPolyZ} $\cong\Z[X_2,X_3,\dots]$ as a \code{FrobLiftRing} and instantiates Theorem~6A directly in Lean to prove Witt's Fundamental Theorem of universal integral Witt polynomials $S_k, N_k, P_k$ for all $k\in\N$ and all 8 commutative unital ring laws on $W_p(R)$ for \emph{every} commutative ring $R$.
 
 \begin{theorem}[Theorem 6B \& Corollary 6C --- Explicit Torsion Lift $W_{p,2}(\F_p)\cong\Z/p^2\Z$]
 \textup{(\code{witt2\_Fp\_iso\_ZMod\_p\_sq}, \code{witt2\_Fp\_comm\_ring}, \code{witt2\_Fp\_mixed\_characteristic\_lift})}
@@ -254,7 +256,7 @@ Thus the sub-linear Archimedean cancellation required by Gate~(O5) is genuinely 
 
 \section{Joyal \texorpdfstring{$\delta$}{delta}-Prisms, Full Ostrowski, Linear-Combo No-Go \& Szpiro, and Arbitrary-Length \texorpdfstring{$W_{p,n}(\F_p)$}{W(p,n)(Fp)}}\label{sec:upgrades}
 
-Four zero-dependency modules in Releases~\texttt{v1.1.0}/\texttt{v1.1.1} add 19 flagship theorems (\textbf{74/74} total across 14 Lean files), closing the remaining algebraic/analytic gaps in Layers~(O2)--(O4) and deepening Gate~(O5):
+Four zero-dependency modules introduced in Releases~\texttt{v1.1.0}/\texttt{v1.1.1} added 19 flagship theorems (reaching 74/74 cumulative prior to Section~\ref{sec:v120}), closing algebraic/analytic gaps in Layers~(O2)--(O4) and deepening Gate~(O5):
 
 \begin{theorem}[Theorem 8 --- Layer (O3) Joyal $\delta$-Rings \& Derived Distinguished Pre-Prisms]
 \textup{(\code{DeltaRingPrisms.lean}: \code{DeltaRing.phi\_is\_ring\_end}, \code{DeltaRing.distinguished\_implies\_bhatt\_scholze\_prism}, \code{DeltaRing.distinguished\_leg\_non\_invariant}, \code{FrobLiftRing.toDeltaRing}, \code{dualInt\_p2\_nondegenerate\_distinguished\_prism})}
@@ -262,7 +264,7 @@ In any Joyal $\delta$-ring $(A,\delta)$ defined via the universal integral carry
 \begin{enumerate}[leftmargin=1.8em,nosep]
   \item $\varphi(x):=x^p+p\cdot\delta(x)$ is \emph{derived} to be a unital ring endomorphism (working even with $p$-torsion);
   \item every distinguished element ($\mathrm{IsUnit}(\delta(\xi))$) \emph{derives} Bhatt--Scholze's prism condition $p\cdot 1\in(\xi,\varphi(\xi))$, forcing $\varphi(\xi)\notin(\xi)$ and $\varphi(\xi)\neq\xi$ whenever $p\cdot 1\notin(\xi)$;
-  \item every $p$-torsion-free \code{FrobLiftRing} yields a \code{DeltaRing}, witnessed concretely by the non-degenerate algebraic distinguished $\delta$-pair / pre-prism $(\Z[\varepsilon]/(\varepsilon^2),\,\xi=2+\varepsilon)$ at $p=2$ ($\delta(\xi)=(-1,-2)$, inverse $(-1,2)$, $(2,0)\notin(\xi)$; its $2$-adic completion $\Z_2[\varepsilon]/(\varepsilon^2)$ is a Bhatt--Scholze prism; derived $(p,I)$-adic completeness is not formalized in Lean).
+  \item every $p$-torsion-free \code{FrobLiftRing} yields a \code{DeltaRing}, witnessed concretely by the algebraic distinguished $\delta$-pair / pre-prism $(\Z[\varepsilon]/(\varepsilon^2),\,\xi=2+\varepsilon)$ at $p=2$ ($\delta(\xi)=(-1,-2)$, inverse $(-1,2)$, $(2,0)\notin(\xi)$; upgraded to the genuinely complete $2$-adic Bhatt--Scholze oriented prism $(\Z_2[\varepsilon]/(\varepsilon^2),(2+\varepsilon))$ in Theorem~14 below).
 \end{enumerate}
 \end{theorem}
 
@@ -287,14 +289,41 @@ Over any zero-dependency Archimedean ordered field $K$, every nontrivial absolut
 \end{enumerate}
 \end{theorem}
 
+\section{Universal Witt Polynomials, Mixed/Ratio No-Go \& Minimal Frey Conductor, and Complete Prisms (\texttt{v1.2.0})}\label{sec:v120}
+
+Three additional zero-dependency modules in Release~\texttt{v1.2.0} add 17 flagship theorems and constructions (\textbf{91/91} total across 17 Lean files, $+5{,}280$ lines), upgrading the earlier $\Theta_n$-transport and pre-prism scope boundaries to full theorem-level closures:
+
+\begin{theorem}[Theorem 12 --- Universal Integral Witt Polynomials $S_k, N_k, P_k$ \& Arbitrary-Ring $W_p(R)$]
+\textup{(\code{UniversalWittPolynomials.lean}: \code{mvPolyZFrobLiftRing\_phi\_nontrivial}, \code{universal\_witt\_poly\_existence\_and\_uniqueness}, \code{witt\_poly\_depends\_only\_upto\_k}, \code{witt\_poly\_comm\_ring\_over\_any\_ring}, \code{wittN\_poly\_laws\_agree\_with\_transported})}
+\begin{enumerate}[leftmargin=1.8em,nosep]
+  \item Constructing the countably infinite-variable integer polynomial ring \code{MvPolyZ} ($\cong\Z[X_2,X_3,X_5,\dots]$ via FTA Dirichlet convolution) as a $p$-torsion-free \code{FrobLiftRing} with non-trivial $\varphi_p(X_q)=X_q^p$ and applying Theorem~6A yields \emph{unique} universal integral Witt polynomials $S_k, N_k, P_k\in\code{MvPolyZ}$ for \emph{all} $k\in\N$ satisfying $w_k(S)=w_k(X)+w_k(Y)$, $w_k(N)=-w_k(X)$, and $w_k(P)=w_k(X)w_k(Y)$, depending solely on coordinates $0\dots k$.
+  \item Evaluating $S_k, N_k, P_k$ endows $W_p(R)=\N\to R$ with all 8 commutative unital ring laws for \emph{every} commutative unital ring $R$ (including arbitrary torsion rings).
+  \item For \emph{every} prime $p$ (incl.\ $p=2$) and \emph{every} length $n\ge 1$, directly evaluating the independent universal polynomials $S_k, N_k, P_k$ in $\F_p$ agrees \emph{identically} with \code{WittNFp.add/neg/mul}, upgrading $\Theta_n:W_{p,n}^{\mathrm{poly}}(\F_p)\xrightarrow{\sim}\Z/p^n\Z$ to an independent universal-polynomial ring isomorphism.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Theorem 13 --- Mixed-Iterate / Rational-Ratio No-Go \& Silverman Minimal Frey Conductor Bridge]
+\textup{(\code{MixedNoGoAndConductor.lean}: \code{mixed\_iterate\_linear\_combo\_violates\_gate\_O5}, \code{rational\_ratio\_wronskian\_violates\_gate\_O5}, \code{freyMinimal\_invariants\_and\_global\_minimality}, \code{freyMinimal\_p2\_conductor\_shift}, \code{gate\_O5\_on\_frey\_locus\_iff\_minimal\_conductor\_szpiro}, \code{gate\_O5\_universal\_iff\_bounded\_p2\_conductor\_szpiro})}
+\begin{enumerate}[leftmargin=1.8em,nosep]
+  \item Every finite signed $\Z$-linear combination mixing $\Frob_2$-pullback $\eta_2^{(2)}$ and arbitrary odd-prime iterates $\eta_{p,m}$ ($m\ge 1$) with nonzero cleared-denominator top-degree rational coefficient \code{leadCoeffNum} (separating exact degree-$2$ cancellation $2\eta_2^{(2)}-3\eta_{3,1}\equiv 0$), and every rational ratio $L_{\mathrm{num}}/L_{\mathrm{den}}$ of such combinations with $\deg L_{\mathrm{num}}\ge\deg L_{\mathrm{den}}+1$, produces $L_{\mathrm{den}}\neq 0$ and unconditionally violates Gate~(O5) for all $K\in\N$ and $r<q$.
+  \item On the semistable Frey--Hellegouarch locus ($16\mid b$, $a\equiv 3\pmod 4$), Silverman's~\cite{Silverman2009} exact Weierstrass invariants on $E_{a,b}^{\min}: Y^2+XY = X^3+\frac{b-a-1}{4}X^2-\frac{ab}{16}X$ satisfy $c_4=a^2+ab+b^2$, $2^8\Delta_{\min}=(abc)^2$, $\Delta_{\min}=(a(b/16)c)^2>0$, $c_4^3-c_6^2=1728\Delta_{\min}$, and $\gcd(c_4,\Delta_{\min})=1$ at \emph{all} primes including $p=2$ (global minimality and everywhere semistability). Its exact semistable conductor $N_{\min}=\rad(\Delta_{\min})$ obeys $N_{\min}=\rad(abc)$ iff $32\mid b$ and $2N_{\min}=\rad(abc)$ iff $16\parallel b$ (good reduction at $p=2$).
+  \item Uniform Gate~(O5) on the semistable Frey--Hellegouarch locus is strictly equivalent ($\Longleftrightarrow$) to uniform minimal-invariant / exact-semistable-conductor Modified Effective Szpiro ($K_S=2K$ forward, $K=2K_S$ backward), and universally over all coprime triples for any conductor in the Tate $p=2$ band $\rad(abc)\le 2N\le 32\rad(abc)$. \emph{(General Modified Szpiro for arbitrary non-Frey elliptic curves $E/\Q$ remains distinct.)}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[{Theorem 14 --- Constructive $\Z_p$, Completed $\Z_p[\varepsilon]/(\varepsilon^2)$, \& Complete Oriented Prism}]
+\textup{(\code{CompletedPrisms.lean}: \code{padicInt\_separated\_and\_complete}, \code{padicIntFrobLiftRing}, \code{dualPadicFrobLiftRing}, \code{CompleteOrientedPrism.\allowbreak unique\_limits\_and\_leg\_non\_invariant}, \code{dualPadic\_p2\_complete\_bhatt\_scholze\_prism}, \code{dualPadic\_p2\_prism\_leg\_non\_invariant})}
+Constructing \code{PadicInt p} ($\Z_p=\varprojlim_n\Z/p^n\Z$) and \code{DualPadicInt p} ($\Z_p[\varepsilon]/(\varepsilon^2)$ with $\varphi(a+b\varepsilon)=a$) from scratch proves $p$-torsion-freeness, exact $(p^m)$-divisibility, $p$-adic separation, and Cauchy completeness via unique diagonal limits. Proving the exact ideal-power equivalence $(2,2+\varepsilon)^{n+1}\subseteq(2^n)\subseteq(2,2+\varepsilon)^n$ instantiates $(\Z_2[\varepsilon]/(\varepsilon^2),\,(2+\varepsilon))$ as a concrete \code{CompleteOrientedPrism} verifying all five Bhatt--Scholze axioms: Joyal $\delta$-ring, Cartier non-zero-divisor $\xi=2+\varepsilon$, distinguished unit $\delta(\xi)=(-1,-2)$ (inverse $(-1,2)$), classical $(2,\xi)$-adic separation and completeness (agreeing with derived completeness on Noetherian / bounded $p$-torsion rings~\cite{BhattScholze2022}), and non-degeneracy $2\cdot 1\notin(\xi)$ forcing $\varphi(\xi)\notin(\xi)$ and $\varphi(\xi)\neq\xi$.
+\end{theorem}
+
 \section{Reproducibility Capsule and Four-Gate Certification}
 
 The release artifact is certified end-to-end by \code{./run\_certifying\_pipeline.sh} (Lean~4.37.1, zero external Lake dependencies, Python~3 standard library only):
 \begin{enumerate}[leftmargin=1.8em,nosep]
-  \item \textbf{Clean Library Build:} \code{lake build RuliadShtuka} (29 jobs, 0 errors, 0 warnings).
-  \item \textbf{Comment/String-Aware Escape-Hatch Scan:} Scans all 14 \code{.lean} files; 0 occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native\_decide}, \code{unsafe}, \code{partial}, \code{implemented\_by}, \code{@[extern]}, or \code{opaque}.
-  \item \textbf{Uncached Kernel Axiom Allowlist Audit:} \code{lake env lean VerifyAxioms.lean} with whole-record stdout validation verifies \textbf{74/74 unique theorems} against \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\} (with 2 pure zero-axiom theorems: \code{prism\_leg\_non\_invariant}, \code{prism\_phi\_xi\_ne\_xi}).
-  \item \textbf{Independent Python Suite \& SHA-256 Manifest:} \code{verify\_ruliad\_shtuka.py} confirms 0 skipped primes across all 9 $abc$ triples, 5 $\F_p[t]$ Mason--Stothers cases + Frobenius-kernel counterexample, 3,123 exhaustive $W_{p,2}(\F_p)$ pairs, 930 arbitrary-length $W_{p,n}(\F_p)$ elements + 1,611 truncation hom checks + $\Z[[X]]$ $\varphi$-Dwork checks, 351 Joyal $\delta$-ring/pre-prism checks, 6,858 Ostrowski \& dyadic-cut checks, 54 three-case iterated-Frobenius \textup{(KS-1)} checks, exact bigint single/multi-prime/signed linear-combo Gate~(O5) violations, and 9/9 Frey--Hellegouarch $c_4$ checks; integrity checked via \code{shasum -a 256 -c sha256\_manifest.txt}.
+  \item \textbf{Clean Library Build:} \code{lake build RuliadShtuka} (35 jobs, 0 errors, 0 warnings).
+  \item \textbf{Comment/String-Aware Escape-Hatch Scan:} Scans all 17 \code{.lean} files; 0 occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native\_decide}, \code{unsafe}, \code{partial}, \code{implemented\_by}, \code{@[extern]}, or \code{opaque}.
+  \item \textbf{Uncached Kernel Axiom Allowlist Audit:} \code{lake env lean VerifyAxioms.lean} with whole-record stdout validation verifies \textbf{91/91 unique theorems} against \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\} (with 2 pure zero-axiom theorems: \code{prism\_leg\_non\_invariant}, \code{prism\_phi\_xi\_ne\_xi}).
+  \item \textbf{Independent Python Suite \& SHA-256 Manifest:} \code{verify\_ruliad\_shtuka.py} runs 13 independent verification suites confirming 0 skipped primes across all 9 $abc$ triples, 5 $\F_p[t]$ Mason--Stothers cases + Frobenius-kernel counterexample, 3,123 exhaustive $W_{p,2}(\F_p)$ pairs, 930 arbitrary-length $W_{p,n}(\F_p)$ elements, symbolic exact integer universal Witt polynomials $S_k,N_k,P_k$ (up to 134 terms in $S_2$ at $p=5$) + 576 torsion-ring laws on $\Z/4\Z,\Z/6\Z$ + 1,418 exact polynomial-vs-transported \code{WittNFp} agreements, 351 Joyal $\delta$-ring checks + 16-bit complete $2$-adic prism Cauchy convergence ($\sum(2+\varepsilon)^j\to -1+\varepsilon$), 6,858 Ostrowski \& dyadic-cut checks, exact bigint single/multi-prime/mixed-iterate/rational-ratio Gate~(O5) violations, and 9 exact Silverman minimal Frey--Hellegouarch models; integrity verified via \code{shasum -a 256 -c sha256\_manifest.txt}.
 \end{enumerate}
 
 \begin{thebibliography}{9}
@@ -306,6 +335,7 @@ The release artifact is certified end-to-end by \code{./run\_certifying\_pipelin
 \bibitem{Fargues2018} L.~Fargues, \emph{La courbe}, Proc.\ ICM 2018 (Rio de Janeiro), Vol.~2, 291--319; L.~Fargues and J.-M.~Fontaine, \emph{Courbes et fibrés vectoriels en théorie de Hodge $p$-adique}, Astérisque \textbf{406} (2018).
 \bibitem{Snyder2000} N.~Snyder, \emph{An alternate proof of Mason's theorem}, Elemente der Mathematik \textbf{55} (2000), 93--94.
 \bibitem{Buium1995} A.~Buium, \emph{Differential characters of abelian varieties over $p$-adic fields}, Invent.\ Math.\ \textbf{122} (1995), 309--340.
+\bibitem{Silverman2009} J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., GTM \textbf{106}, Springer (2009).
 \end{thebibliography}
 
 \end{document}

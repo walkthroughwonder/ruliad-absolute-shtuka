@@ -1,0 +1,40 @@
+{
+  "title": "From Multiway Arithmetic Histories in the Ruliad to Absolute Shtuka Data over Spec(Z)-bar: Uniqueness, Universal Witt Polynomials, Complete Prisms, Ostrowski Rigidity, and the Exact Diophantine Rigidity Gate",
+  "description": "Zero-dependency Lean 4.37.1 formalization (91/91 unique flagship theorems verified uncached across 17 Lean files against {propext, Classical.choice, Quot.sound} with 0 warnings, 0 sorry, 0 custom axioms, 0 escape hatches), 13-suite independent Python computational audit, and standalone LaTeX/PDF preprint mapping unconstrained multiway arithmetic histories in the ruliad through observer coarse-graining layers (O1)-(O5) to Witt, Joyal delta-ring, complete Bhatt-Scholze oriented prism, Ostrowski, and Arakelov shtuka data over Spec(Z)-bar.",
+  "upload_type": "software",
+  "publication_date": "2026-12-29",
+  "version": "1.2.0",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Rosero, Edwin",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "keywords": [
+    "ruliad",
+    "observer coarse-graining",
+    "Witt vectors",
+    "universal Witt polynomials",
+    "Dwork lemma",
+    "delta rings",
+    "prismatic cohomology",
+    "p-adic integers",
+    "Ostrowski theorem",
+    "shtuka",
+    "Mason-Stothers theorem",
+    "abc conjecture",
+    "Szpiro conjecture",
+    "Frey-Hellegouarch elliptic curves",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/walkthroughwonder/ruliad-absolute-shtuka",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

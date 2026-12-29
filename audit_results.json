@@ -471,5 +471,78 @@
       5
     ],
     "status": "PASS"
+  },
+  "theorem_12_universal_witt_polynomials": {
+    "universal_witt_poly_term_counts": {
+      "2": {
+        "S_terms": [
+          2,
+          3,
+          8
+        ],
+        "N_terms": [
+          1,
+          2,
+          4
+        ],
+        "P_terms": [
+          1,
+          3,
+          9
+        ]
+      },
+      "3": {
+        "S_terms": [
+          2,
+          4,
+          24
+        ],
+        "N_terms": [
+          1,
+          1,
+          1
+        ],
+        "P_terms": [
+          1,
+          3,
+          13
+        ]
+      },
+      "5": {
+        "S_terms": [
+          2,
+          6,
+          134
+        ],
+        "N_terms": [
+          1,
+          1,
+          1
+        ],
+        "P_terms": [
+          1,
+          3,
+          24
+        ]
+      }
+    },
+    "torsion_ring_W_p3_ZMod4_ZMod6_law_checks": 576,
+    "wittN_poly_vs_transported_exact_agreements": 1418,
+    "status": "PASS"
+  },
+  "theorem_13_mixed_nogo_and_frey_conductor": {
+    "deg2_collision_cancellation_verified": true,
+    "mixed_iterate_nogo_cases_verified": 6,
+    "rational_ratio_nogo_cases_verified": 3,
+    "frey_minimal_models_verified": 9,
+    "frey_good_reduction_p2_cases": 4,
+    "frey_multiplicative_reduction_p2_cases": 5,
+    "status": "PASS"
+  },
+  "theorem_14_complete_bhatt_scholze_prisms": {
+    "dual_padic_precision_levels_verified": 16,
+    "ideal_power_monomials_verified": 102,
+    "cauchy_geometric_series_steps_verified": 16,
+    "status": "PASS"
   }
 }

@@ -1,7 +1,7 @@
 /-
   VerifyAxioms.lean
   Uncached kernel verification target printing the exact dependency set of
-  all 74 flagship theorems in the Ruliad -> Absolute Shtuka formalization.
+  all 91 flagship theorems in the Ruliad -> Absolute Shtuka formalization.
   Checked by `run_certifying_pipeline.sh` via strict allowlist:
     depends on axioms ⊆ {propext, Classical.choice, Quot.sound} (or empty).
 -/
@@ -108,5 +108,28 @@ open RuliadShtuka.FieldStruct
 #print axioms wittN_Fp_mixed_char_verschiebung
 #print axioms wittN_at_2_agrees_with_witt2
 
+-- Theorem 12 (Universal Integral Witt Polynomials S_k, N_k, P_k, Arbitrary-Ring W_p(R), & Closure of MEDIUM-1) [5]
+#print axioms mvPolyZFrobLiftRing_phi_nontrivial
+#print axioms universal_witt_poly_existence_and_uniqueness
+#print axioms witt_poly_depends_only_upto_k
+#print axioms witt_poly_comm_ring_over_any_ring
+#print axioms wittN_poly_laws_agree_with_transported
+
+-- Theorem 13 (Mixed-Iterate/Rational-Ratio Gate O5 No-Go & Exact Silverman Minimal Frey Model + p=2 Conductor Bridge) [6]
+#print axioms mixed_iterate_linear_combo_violates_gate_O5
+#print axioms rational_ratio_wronskian_violates_gate_O5
+#print axioms freyMinimal_invariants_and_global_minimality
+#print axioms freyMinimal_p2_conductor_shift
+#print axioms gate_O5_on_frey_locus_iff_minimal_conductor_szpiro
+#print axioms gate_O5_universal_iff_bounded_p2_conductor_szpiro
+
+-- Theorem 14 (Constructive Z_p, Completed Z_p[ε]/(ε^2), & Complete Bhatt-Scholze Oriented Prism Closing LOW-1) [6]
+#print axioms padicInt_separated_and_complete
+#print axioms padicIntFrobLiftRing
+#print axioms dualPadicFrobLiftRing
+#print axioms CompleteOrientedPrism.unique_limits_and_leg_non_invariant
+#print axioms dualPadic_p2_complete_bhatt_scholze_prism
+#print axioms dualPadic_p2_prism_leg_non_invariant
+
 def main : IO Unit :=
-  IO.println "All 74 flagship theorems checked cleanly under standard Lean 4 core logic."
+  IO.println "All 91 flagship theorems checked cleanly under standard Lean 4 core logic."
