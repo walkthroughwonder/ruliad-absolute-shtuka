@@ -20,13 +20,16 @@
        (via Theorem 8C.1) a canonical Joyal `δ`-ring `dualPadicDeltaRing p hp`.
     3. Theorem 14C (`CompleteOrientedPrism`, `dualPadic_p2_complete_bhatt_scholze_prism`):
        Defines `InTwoGenIdealPow D a b n x` (exact algebraic ideal power `(a, b)^n`) and the
-       `CompleteOrientedPrism` structure requiring:
-         • Joyal `δ`-ring `(A, δ)` over prime `p`,
-         • Cartier divisor (non-zero-divisor) `ξ ∈ A`,
-         • Bhatt–Scholze distinguishedness `δ(ξ) ∈ A^×`,
-         • Classical `(p, ξ)`-adic separation (`⋂_n (p, ξ)^n = {0}`) AND completeness (every
-           `(p, ξ)`-adic Cauchy sequence has a unique limit in `A`),
-         • Non-degeneracy `p • 1 ∉ (ξ)` (forcing `φ(ξ) ∉ (ξ)` and `φ(ξ) ≠ ξ`).
+       `CompleteOrientedPrism` structure requiring all four Bhatt–Scholze oriented prism axioms
+       (Bhatt–Scholze, *Annals of Math.* 2022, Def. 3.2):
+         • (1) Joyal `δ`-ring `(A, δ)` over prime `p`,
+         • (2) Cartier divisor (non-zero-divisor) `ξ ∈ A`,
+         • (3) Bhatt–Scholze distinguishedness `δ(ξ) ∈ A^×`,
+         • (4) Classical `(p, ξ)`-adic separation (`⋂_n (p, ξ)^n = {0}`) AND completeness (every
+               `(p, ξ)`-adic Cauchy sequence has a unique limit in `A`),
+       plus our strictly stronger Observer Axiom (O3) non-crystalline / characteristic-0 slice condition:
+         • (5) Non-degeneracy `p • 1 ∉ (ξ)` (ruling out crystalline prisms `(W(k), (p))` and forcing
+               non-invariant prismatic leg `φ(ξ) ∉ (ξ)` and `φ(ξ) ≠ ξ`).
        Proves the exact ideal-power equivalence `(2, ξ)^(n+1) ⊆ (2^n) ⊆ (2, ξ)^n` in
        `Z_2[ε]/(ε^2)` and constructs `(Z_2[ε]/(ε^2), (2 + ε))` as a concrete, non-vacuous
        `CompleteOrientedPrism` witness!
@@ -694,14 +697,16 @@ theorem InTwoGenIdealPow.left_pow_mul_mem {A : Type} {p : Nat} (D : DeltaRing A 
   rw [hpre n (Nat.le_refl n), D.zero_add]
   simp only [↓reduceIte, Nat.sub_self, D.rpow_zero, D.mul_one]
 
-/-- Complete Bhatt–Scholze Oriented Prism `(A, (ξ))` over prime `p`:
-    Requires ALL five Bhatt–Scholze axioms:
+/-- Complete Non-Crystalline Bhatt–Scholze Oriented Prism `(A, (ξ))` over prime `p`:
+    Requires all four Bhatt–Scholze oriented prism axioms (*Annals of Math.* 2022, Def. 3.2):
       (1) Joyal `δ`-ring `D : DeltaRing A p`,
       (2) Cartier divisor (`xi` is a non-zero-divisor in `A`),
       (3) Distinguishedness (`D.IsDistinguished xi`, forcing `p • 1 ∈ (ξ, φ(ξ))`),
       (4) Classical `(p, ξ)`-adic separation (`⋂_n (p, ξ)^n = {0}`) AND completeness
           (every `(p, ξ)`-adic Cauchy sequence has a limit in `A`),
-      (5) Non-degeneracy (`p • 1 ∉ (ξ)`). -/
+    together with our strictly stronger Observer Axiom (O3) non-crystalline / char-0 slice condition:
+      (5) Non-degeneracy (`p • 1 ∉ (ξ)`, excluding crystalline prisms `(W(k), (p))` and forcing
+          `φ(ξ) ∉ (ξ)` and `φ(ξ) ≠ ξ`). -/
 structure CompleteOrientedPrism (A : Type) (p : Nat) where
   deltaRing : DeltaRing A p
   xi : A
@@ -868,13 +873,14 @@ theorem dualPadic_p2_ideal_pow_subset_2pow (n : Nat) (x : DualPadicInt 2)
 
 /-- Theorem 14C (Full Theorem-Level Closure of Round 6 LOW-1 — Concrete Complete Bhatt–Scholze
     Oriented Prism Witness `(Z_2[ε]/(ε^2), (2 + ε))`):
-    Constructs `(Z_2[ε]/(ε^2), (2 + ε))` as a concrete `CompleteOrientedPrism` verifying ALL
-    five Bhatt–Scholze oriented prism axioms:
+    Constructs `(Z_2[ε]/(ε^2), (2 + ε))` as a concrete `CompleteOrientedPrism` verifying all
+    four Bhatt–Scholze oriented prism axioms (1)–(4) plus our strictly stronger Observer Axiom
+    (O3) non-crystalline slice condition (5):
       (1) Joyal `δ`-ring `dualPadicDeltaRing 2`,
       (2) Cartier divisor (`xi = 2 + ε` is a non-zero-divisor),
       (3) Distinguishedness (`δ(ξ) = (-1, -2)` with explicit inverse `(-1, 2)`),
       (4) Classical `(2, ξ)`-adic separation AND completeness (via `(2, ξ)^(n+1) ⊆ (2^n) ⊆ (2, ξ)^n`),
-      (5) Non-degeneracy (`2 • 1 ∉ (ξ)`, forcing `φ(ξ) ∉ (ξ)` and `φ(ξ) ≠ ξ`)! -/
+      (5) Observer (O3) non-crystalline slice (`2 • 1 ∉ (ξ)`, forcing `φ(ξ) ∉ (ξ)` and `φ(ξ) ≠ ξ`)! -/
 noncomputable def dualPadic_p2_complete_bhatt_scholze_prism :
     CompleteOrientedPrism (DualPadicInt 2) 2 :=
   let hp2 := isPrime_two_witness

@@ -3,7 +3,7 @@
   "description": "Zero-dependency Lean 4.37.1 formalization (91/91 unique flagship theorems verified uncached across 17 Lean files against {propext, Classical.choice, Quot.sound} with 0 warnings, 0 sorry, 0 custom axioms, 0 escape hatches), 13-suite independent Python computational audit, and standalone LaTeX/PDF preprint mapping unconstrained multiway arithmetic histories in the ruliad through observer coarse-graining layers (O1)-(O5) to Witt, Joyal delta-ring, complete Bhatt-Scholze oriented prism, Ostrowski, and Arakelov shtuka data over Spec(Z)-bar.",
   "upload_type": "software",
   "publication_date": "2026-12-29",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "license": "MIT",
   "access_right": "open",
   "creators": [

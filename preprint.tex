@@ -45,7 +45,7 @@
 \small Independent Researcher \quad $\cdot$ \quad \texttt{edwinrosero@gmail.com}\\
 \small \url{https://github.com/walkthroughwonder/ruliad-absolute-shtuka}}
 
-\date{December 29, 2026 \quad (Release \texttt{v1.2.0} --- 91/91 Uncached Lean~4.37.1 Theorems)}
+\date{December 29, 2026 \quad (Release \texttt{v1.2.1} --- 91/91 Uncached Lean~4.37.1 Theorems)}
 
 \begin{document}
 \maketitle
@@ -291,7 +291,7 @@ Over any zero-dependency Archimedean ordered field $K$, every nontrivial absolut
 
 \section{Universal Witt Polynomials, Mixed/Ratio No-Go \& Minimal Frey Conductor, and Complete Prisms (\texttt{v1.2.0})}\label{sec:v120}
 
-Three additional zero-dependency modules in Release~\texttt{v1.2.0} add 17 flagship theorems and constructions (\textbf{91/91} total across 17 Lean files, $+5{,}280$ lines), upgrading the earlier $\Theta_n$-transport and pre-prism scope boundaries to full theorem-level closures:
+Three additional zero-dependency modules in Release~\texttt{v1.2.0} add 17 flagship theorems and constructions (\textbf{91/91} total across 17 Lean files, $+5{,}311$ lines), upgrading the earlier $\Theta_n$-transport and pre-prism scope boundaries to full theorem-level closures:
 
 \begin{theorem}[Theorem 12 --- Universal Integral Witt Polynomials $S_k, N_k, P_k$ \& Arbitrary-Ring $W_p(R)$]
 \textup{(\code{UniversalWittPolynomials.lean}: \code{mvPolyZFrobLiftRing\_phi\_nontrivial}, \code{universal\_witt\_poly\_existence\_and\_uniqueness}, \code{witt\_poly\_depends\_only\_upto\_k}, \code{witt\_poly\_comm\_ring\_over\_any\_ring}, \code{wittN\_poly\_laws\_agree\_with\_transported})}
@@ -307,13 +307,13 @@ Three additional zero-dependency modules in Release~\texttt{v1.2.0} add 17 flags
 \begin{enumerate}[leftmargin=1.8em,nosep]
   \item Every finite signed $\Z$-linear combination mixing $\Frob_2$-pullback $\eta_2^{(2)}$ and arbitrary odd-prime iterates $\eta_{p,m}$ ($m\ge 1$) with nonzero cleared-denominator top-degree rational coefficient \code{leadCoeffNum} (separating exact degree-$2$ cancellation $2\eta_2^{(2)}-3\eta_{3,1}\equiv 0$), and every rational ratio $L_{\mathrm{num}}/L_{\mathrm{den}}$ of such combinations with $\deg L_{\mathrm{num}}\ge\deg L_{\mathrm{den}}+1$, produces $L_{\mathrm{den}}\neq 0$ and unconditionally violates Gate~(O5) for all $K\in\N$ and $r<q$.
   \item On the semistable Frey--Hellegouarch locus ($16\mid b$, $a\equiv 3\pmod 4$), Silverman's~\cite{Silverman2009} exact Weierstrass invariants on $E_{a,b}^{\min}: Y^2+XY = X^3+\frac{b-a-1}{4}X^2-\frac{ab}{16}X$ satisfy $c_4=a^2+ab+b^2$, $2^8\Delta_{\min}=(abc)^2$, $\Delta_{\min}=(a(b/16)c)^2>0$, $c_4^3-c_6^2=1728\Delta_{\min}$, and $\gcd(c_4,\Delta_{\min})=1$ at \emph{all} primes including $p=2$ (global minimality and everywhere semistability). Its exact semistable conductor $N_{\min}=\rad(\Delta_{\min})$ obeys $N_{\min}=\rad(abc)$ iff $32\mid b$ and $2N_{\min}=\rad(abc)$ iff $16\parallel b$ (good reduction at $p=2$).
-  \item Uniform Gate~(O5) on the semistable Frey--Hellegouarch locus is strictly equivalent ($\Longleftrightarrow$) to uniform minimal-invariant / exact-semistable-conductor Modified Effective Szpiro ($K_S=2K$ forward, $K=2K_S$ backward), and universally over all coprime triples for any conductor in the Tate $p=2$ band $\rad(abc)\le 2N\le 32\rad(abc)$. \emph{(General Modified Szpiro for arbitrary non-Frey elliptic curves $E/\Q$ remains distinct.)}
+  \item Uniform Gate~(O5) on the semistable Frey--Hellegouarch locus is strictly equivalent ($\Longleftrightarrow$) to uniform minimal-invariant / $\rad(\Delta_{\min})$ Modified Effective Szpiro ($K_S=2K$ forward, $K=2K_S$ backward), and universally over all coprime triples for any $N$ in the Tate $p=2$ band $\rad(abc)\le 2N\le 32\rad(abc)$. \emph{(Reduction boundary: Lean proves the algebraic Weierstrass invariants, $\gcd(c_4,\Delta_{\min})=1$, and the $p=2$ shift on $\rad(\Delta_{\min})$; $\gcd(c_4,\Delta_{\min})=1\Rightarrow$ global minimality, semistability, and $N(E)=\rad(\Delta_{\min})$ are cited from Silverman~\cite[VII.5]{Silverman2009}, and $v_2(N(E_{a,b}))\in\{0,1,3,4,5\}$ is cited from Tate's algorithm; general non-Frey Szpiro remains distinct.)}
 \end{enumerate}
 \end{theorem}
 
 \begin{theorem}[{Theorem 14 --- Constructive $\Z_p$, Completed $\Z_p[\varepsilon]/(\varepsilon^2)$, \& Complete Oriented Prism}]
 \textup{(\code{CompletedPrisms.lean}: \code{padicInt\_separated\_and\_complete}, \code{padicIntFrobLiftRing}, \code{dualPadicFrobLiftRing}, \code{CompleteOrientedPrism.\allowbreak unique\_limits\_and\_leg\_non\_invariant}, \code{dualPadic\_p2\_complete\_bhatt\_scholze\_prism}, \code{dualPadic\_p2\_prism\_leg\_non\_invariant})}
-Constructing \code{PadicInt p} ($\Z_p=\varprojlim_n\Z/p^n\Z$) and \code{DualPadicInt p} ($\Z_p[\varepsilon]/(\varepsilon^2)$ with $\varphi(a+b\varepsilon)=a$) from scratch proves $p$-torsion-freeness, exact $(p^m)$-divisibility, $p$-adic separation, and Cauchy completeness via unique diagonal limits. Proving the exact ideal-power equivalence $(2,2+\varepsilon)^{n+1}\subseteq(2^n)\subseteq(2,2+\varepsilon)^n$ instantiates $(\Z_2[\varepsilon]/(\varepsilon^2),\,(2+\varepsilon))$ as a concrete \code{CompleteOrientedPrism} verifying all five Bhatt--Scholze axioms: Joyal $\delta$-ring, Cartier non-zero-divisor $\xi=2+\varepsilon$, distinguished unit $\delta(\xi)=(-1,-2)$ (inverse $(-1,2)$), classical $(2,\xi)$-adic separation and completeness (agreeing with derived completeness on Noetherian / bounded $p$-torsion rings~\cite{BhattScholze2022}), and non-degeneracy $2\cdot 1\notin(\xi)$ forcing $\varphi(\xi)\notin(\xi)$ and $\varphi(\xi)\neq\xi$.
+Constructing \code{PadicInt p} ($\Z_p=\varprojlim_n\Z/p^n\Z$) and \code{DualPadicInt p} ($\Z_p[\varepsilon]/(\varepsilon^2)$ with $\varphi(a+b\varepsilon)=a$) from scratch proves $p$-torsion-freeness, exact $(p^m)$-divisibility, $p$-adic separation, and Cauchy completeness via unique diagonal limits. Proving the exact ideal-power equivalence $(2,2+\varepsilon)^{n+1}\subseteq(2^n)\subseteq(2,2+\varepsilon)^n$ instantiates $(\Z_2[\varepsilon]/(\varepsilon^2),\,(2+\varepsilon))$ as a concrete \code{CompleteOrientedPrism} verifying all four Bhatt--Scholze oriented prism axioms~\cite[Def.~3.2]{BhattScholze2022}---Joyal $\delta$-ring, Cartier non-zero-divisor $\xi=2+\varepsilon$, distinguished unit $\delta(\xi)=(-1,-2)$ (inverse $(-1,2)$), and classical $(2,\xi)$-adic separation and completeness (agreeing with derived completeness on Noetherian / bounded $p$-torsion rings)---plus our strictly stronger Observer~(O3) non-crystalline slice condition $2\cdot 1\notin(\xi)$, forcing $\varphi(\xi)\notin(\xi)$ and $\varphi(\xi)\neq\xi$.
 \end{theorem}
 
 \section{Reproducibility Capsule and Four-Gate Certification}

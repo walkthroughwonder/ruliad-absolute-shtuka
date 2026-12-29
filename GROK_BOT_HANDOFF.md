@@ -1,15 +1,15 @@
-# GROK BOT AGENT HANDOFF — `ruliad-absolute-shtuka` (`v1.2.0`)
+# GROK BOT AGENT HANDOFF — `ruliad-absolute-shtuka` (`v1.2.1`)
 
 **Prepared for:** Autonomous posting agent (Grok / X posting bot)  
 **Author / Attribution:** Edwin Rosero (`edwinrosero@gmail.com`)  
-**Release Tag:** `v1.2.0` (2026-12-29)  
+**Release Tag:** `v1.2.1` (2026-12-29)  
 **Public GitHub Repository:** `https://github.com/walkthroughwonder/ruliad-absolute-shtuka`  
-**GitHub Release (`v1.2.0`):** `https://github.com/walkthroughwonder/ruliad-absolute-shtuka/releases/tag/v1.2.0`  
+**GitHub Release (`v1.2.1`):** `https://github.com/walkthroughwonder/ruliad-absolute-shtuka/releases/tag/v1.2.1`  
 **Local Repository Path:** `/Users/edwin/Documents/GEMINI/ruliad-absolute-shtuka`  
-**PDF Preprint:** `/Users/edwin/Documents/GEMINI/ruliad-absolute-shtuka/ruliad_absolute_shtuka_preprint.pdf` (compiled from `preprint.tex`, attached to GitHub Release `v1.2.0`)  
-**arXiv Source Bundle:** `/Users/edwin/Documents/GEMINI/ruliad-absolute-shtuka-arxiv-v1.2.0.tar.gz` (attached to GitHub Release `v1.2.0`)  
-**Release Archive:** `/Users/edwin/Documents/GEMINI/ruliad-absolute-shtuka-v1.2.0.tar.gz` (with `.sha256` sidecar, attached to GitHub Release `v1.2.0`)  
-**Verification Status:** **PASS** — **91/91** unique Lean 4.37.1 theorems verified uncached across **17 `.lean` files** with zero external dependencies, 0 warnings, 0 errors, 0 escape hatches, plus 13 independent Python audit suites.
+**PDF Preprint:** `/Users/edwin/Documents/GEMINI/ruliad-absolute-shtuka/ruliad_absolute_shtuka_preprint.pdf` (compiled from `preprint.tex`, attached to GitHub Release `v1.2.1`)  
+**arXiv Source Bundle:** `/Users/edwin/Documents/GEMINI/ruliad-absolute-shtuka-arxiv-v1.2.1.tar.gz` (attached to GitHub Release `v1.2.1`)  
+**Release Archive:** `/Users/edwin/Documents/GEMINI/ruliad-absolute-shtuka-v1.2.1.tar.gz` (with `.sha256` sidecar, attached to GitHub Release `v1.2.1`)  
+**Verification Status:** **CLEAN PASS (Round 8 polish closed: 0 CRITICAL / 0 HIGH / 0 MEDIUM / 0 LOW / 0 NIT)** — **91/91** unique Lean 4.37.1 theorems verified uncached across **17 `.lean` files** with zero external dependencies, 0 warnings, 0 errors, 0 escape hatches, plus 13 independent Python audit suites.
 
 ---
 
@@ -29,7 +29,7 @@ This release **answers that exact question sharply and honestly**, separating wh
 - **NEVER** claim we proved the $abc$ conjecture, effective $abc$, or Szpiro's conjecture.
 - **NEVER** claim we constructed an unconditional global absolute shtuka over $\overline{\mathrm{Spec}(\mathbb{Z})}$.
 - **NEVER** claim Lean 4 formalizes Fargues–Fontaine curves $X_{FF}$, perfectoid rings / initiality of $A_{\mathrm{inf}}(R)$, general non-Noetherian derived $(p, I)$-adic completeness (our `CompletedPrisms.lean` formalizes classical $(p, \xi)$-adic separation and Cauchy completeness directly via `(p, ξ)^n`, which coincides with derived completeness on Noetherian / bounded $p$-torsion rings like $\mathbb{Z}_2[\varepsilon]/(\varepsilon^2)$), or Haar measure (fixing $\alpha = 1$).
-- **NEVER** claim Theorem 10B / 13B proves general minimal-discriminant/conductor Modified Szpiro over arbitrary non-Frey elliptic curves $E/\mathbb{Q}$ — always qualify it accurately as **Frey–Hellegouarch minimal-invariant / exact-semistable-conductor Modified Effective Szpiro** (proved directly from Silverman's minimal integral model on $16 \mid b, a \equiv 3 \pmod 4$ and universally for any conductor in the Tate $p = 2$ band).
+- **NEVER** claim Theorem 10B / 13B proves general minimal-discriminant/conductor Modified Szpiro over arbitrary non-Frey elliptic curves $E/\mathbb{Q}$ — always qualify it accurately as **Frey–Hellegouarch minimal-invariant / $\mathrm{rad}(\Delta_{\min})$ Modified Effective Szpiro** (Lean proves Silverman's exact algebraic invariants $c_4, c_6, \Delta_{\min}$, $\gcd(c_4, \Delta_{\min}) = 1$, and exact $p = 2$ shift on $\mathrm{rad}(\Delta_{\min})$; Silverman *AEC* VII.5 identifies $N(E) = \mathrm{rad}(\Delta_{\min})$ and Tate's algorithm / Kraus / Diamond–Kramer give the $p = 2$ conductor band $v_2(N(E_{a,b})) \in \{0,1,3,4,5\}$).
 - **NEVER** claim naive $\eta_2 = (a-b)/2$ works at $p = 2$ (we explicitly prove it **fails** whenever $4 \mid c$, and prove the $\mathrm{Frob}_2$-pullback $\eta_2^{(2)} = (a^2 - b^2)/2$ fixes it).
 - **NEVER** claim we proved full categorical Big-Witt right-adjointness $W : \mathbf{CRing} \to \mathbf{\Lambda\text{-}Ring}$ on arbitrary torsion rings inside Lean (that full functor is cited from Wilkerson 1982 / Joyal 1985 / Borger 2009; Lean proves full Big-Witt right-adjointness over $\mathbb{Z}$, general $p$-typical Dwork over any $p$-torsion-free $(R, \varphi)$ incl. `MvPolyZ`, Witt's universal integral polynomials $S_k, N_k, P_k$, all 8 commutative ring laws on $W_p(R)$ for EVERY commutative ring $R$ including arbitrary torsion rings, and exact independent-polynomial $W_{p,n}^{\mathrm{poly}}(\mathbb{F}_p) \cong \mathbb{Z}/p^n\mathbb{Z}$).
 
@@ -66,7 +66,7 @@ This release **answers that exact question sharply and honestly**, separating wh
 > • Exact Silverman minimal Frey–Hellegouarch model (gcd(c_4, Δ_min)=1 at all primes incl. p=2, exact p=2 conductor shift 32|b vs 16∥b): Gate (O5) ⟺ effective abc ⟺ Frey–Hellegouarch minimal-conductor Modified Effective Szpiro
 > • Unconditional No-Go: NO iterated Frobenius Wronskian η_{p,m}, η_2^(2), multi-prime product, mixed-iterate signed Z-linear combination (nonzero top-degree rational coeff), or rational ratio L_num/L_den (deg L_num > deg L_den) can ever satisfy Gate (O5).
 >
-> Repo, Lean 4 capsule, PDF preprint & arXiv bundle (`v1.2.0`): https://github.com/walkthroughwonder/ruliad-absolute-shtuka
+> Repo, Lean 4 capsule, PDF preprint & arXiv bundle (`v1.2.1`): https://github.com/walkthroughwonder/ruliad-absolute-shtuka
 
 ---
 
@@ -100,17 +100,17 @@ This release **answers that exact question sharply and honestly**, separating wh
 > 5/5 Bottom line: observer coarse-graining (O1)–(O4) uniquely extracts the Witt/complete-prism/Ostrowski/Arakelov skeleton of shtuka data from multiway histories — NOT an unconditional absolute shtuka over Spec(Z)-bar. Global Archimedean-to-p-adic cancellation at Gate (O5) is genuinely non-local and remains open.
 >
 > Reproducible in one command (`./run_certifying_pipeline.sh`): Lean 4.37.1 (zero deps, 91/91 uncached theorems, strict allowlist), 13-suite Python audit, LaTeX/PDF preprint, arXiv bundle, and SHA-256 manifest:
-> https://github.com/walkthroughwonder/ruliad-absolute-shtuka/releases/tag/v1.2.0
+> https://github.com/walkthroughwonder/ruliad-absolute-shtuka/releases/tag/v1.2.1
 
 ---
 
 ### Variant C — Technical Abstract / Forum Dispatch (Wolfram Community / Research Thread)
 
-Use the Abstract + Section 1 ASCII architecture diagram from `MONOGRAPH.md` or link `https://github.com/walkthroughwonder/ruliad-absolute-shtuka/releases/tag/v1.2.0` directly, paired with the one-command verification block:
+Use the Abstract + Section 1 ASCII architecture diagram from `MONOGRAPH.md` or link `https://github.com/walkthroughwonder/ruliad-absolute-shtuka/releases/tag/v1.2.1` directly, paired with the one-command verification block:
 
 ```bash
-tar -xzf ruliad-absolute-shtuka-v1.2.0.tar.gz
-cd ruliad-absolute-shtuka-v1.2.0
+tar -xzf ruliad-absolute-shtuka-v1.2.1.tar.gz
+cd ruliad-absolute-shtuka-v1.2.1
 shasum -a 256 -c sha256_manifest.txt
 ./run_certifying_pipeline.sh
 ```
@@ -137,7 +137,7 @@ shasum -a 256 -c sha256_manifest.txt
 ## 5. Posting Checklist for Bot Operator
 
 - [x] Public GitHub repository live: `https://github.com/walkthroughwonder/ruliad-absolute-shtuka`
-- [x] GitHub Release `v1.2.0` published with `ruliad-absolute-shtuka-v1.2.0.tar.gz`, `.sha256`, `ruliad_absolute_shtuka_preprint.pdf`, and `ruliad-absolute-shtuka-arxiv-v1.2.0.tar.gz`.
-- [x] `.zenodo.json` included in repository root for automatic Zenodo DOI minting on GitHub Release `v1.2.0`.
+- [x] GitHub Release `v1.2.1` published with `ruliad-absolute-shtuka-v1.2.1.tar.gz`, `.sha256`, `ruliad_absolute_shtuka_preprint.pdf`, and `ruliad-absolute-shtuka-arxiv-v1.2.1.tar.gz`.
+- [x] `.zenodo.json` included in repository root for automatic Zenodo DOI minting on GitHub Release `v1.2.1`.
 - [ ] Verify the draft contains **zero** violations of Section 2 ("NEVER Claim").
 - [ ] Obtain Edwin's sign-off before live publication if operator policy requires human approval.

@@ -36,13 +36,13 @@ shasum -a 256 -c sha256_manifest.txt
 
 | Path | Role |
 |---|---|
-| `ruliad_absolute_shtuka_preprint.pdf` | AMS/arXiv-style PDF preprint compiled cleanly from `preprint.tex` (`v1.2.0`) |
+| `ruliad_absolute_shtuka_preprint.pdf` | AMS/arXiv-style PDF preprint compiled cleanly from `preprint.tex` (`v1.2.1`) |
 | `preprint.tex` | Standalone LaTeX manuscript source for the preprint (arXiv-ready) |
-| `.zenodo.json` | Zenodo archive metadata for automatic DOI minting on GitHub Release `v1.2.0` |
+| `.zenodo.json` | Zenodo archive metadata for automatic DOI minting on GitHub Release `v1.2.1` |
 | `MONOGRAPH.md` | Full mathematical monograph with explicit Lean-proved vs. literature-cited vs. open-frontier boundaries |
-| `ADVERSARIAL_AUDIT.md` | Complete 7-round adversarial remediation log and zero-inflation theorem inventory (`91/91` theorems) |
+| `ADVERSARIAL_AUDIT.md` | Complete 8-round adversarial remediation log and zero-inflation theorem inventory (`91/91` theorems) |
 | `GROK_BOT_HANDOFF.md` | Guardrailed posting handoff, copy variants, and adversarial Q&A sheet for the Grok posting agent |
-| `LICENSE` / `CITATION.cff` | MIT License (2026 Edwin Rosero) and CFF citation metadata (`v1.2.0`) |
+| `LICENSE` / `CITATION.cff` | MIT License (2026 Edwin Rosero) and CFF citation metadata (`v1.2.1`) |
 | `run_certifying_pipeline.sh` | 4-gate uncached Lean 4.37.1 + Python certification script |
 | `lean/RuliadShtuka/PrimeArith.lean` | Zero-dependency prime arithmetic, Euclid's lemma, FTA, `padicVal`, Fermat's Little Theorem, LTE |
 | `lean/RuliadShtuka/FrobeniusUniqueness.lean` | Theorem 1: Axiom (O1) modular causal invariance $\iff d = p^k$, minimal generator $p$, `∃! k`, char-0 polynomial rigidity |
